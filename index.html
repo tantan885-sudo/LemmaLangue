@@ -144,10 +144,7 @@ const L={};Object.keys(COURSES).forEach(c=>{L[c]={};COURSES[c].levels.forEach(([
    ១) lessons/manifest.json  →  {"fr":{"A1":["fr/a1_u1.json"],"A2":[...]},"en":{"PRE":["en/pre_u1.json"]}}
    ២) ឬដាក់លីងផ្ទាល់ខាងក្រោម (LESSON_URLS) ដោយប្រើលីង https://raw.githubusercontent.com/... ឯកសារអាចជាទ្រង់ទ្រាយ LemmaMed (chapter+lessons) ឬ Édito (unit+sections) */
 const LESSON_URLS={
- fr:{A1:[],A2:[
-  'https://raw.githubusercontent.com/tantan885-sudo/lesson_-dito/refs/heads/main/a2_u1_lesson.json',
-  'https://raw.githubusercontent.com/tantan885-sudo/lesson_-dito/refs/heads/main/a2_u1_ex.json',
-  'https://raw.githubusercontent.com/tantan885-sudo/lesson_-dito/refs/heads/main/a2_u2_lesson.json'],B1:[],B2:[]},
+ fr:{A1:[],A2:[],B1:[],B2:[]},
  en:{PRE:[],INT:[],ADV:[]}};
 const CHS={};
 const getCh=(c,lv,n,title,objectives,source,km)=>CHS[c+lv+n]||(CHS[c+lv+n]={number:n,title,objectives:objectives||[],source,km});
@@ -406,7 +403,7 @@ function resetAll(){if(confirm('លុបដំណើរការមេរៀន
 function openVocab(){beep('click');$('vocabTabs').classList.toggle('hide',S.course!=='fr');showVocabSection('words');
  $('vocabWords').innerHTML=cur().map(u=>{const it=u.steps.flatMap(s=>s.t==='terms'?s.items:(s.t==='lesson'&&(!s.noGen||s.vocab))?s.items.map(([f,k])=>({w:f,km:k})):[]);return it.length?`<section class="vocab-unit"><h4>${esc(u.ref)} · ${esc(u.title)}</h4>${it.map(termCard).join('')}</section>`:''}).join('')||'<p style="color:var(--mu)">មិនទាន់មានពាក្យក្នុងកម្រិតនេះ</p>';
  $('vocabM').classList.remove('hide')}
-const CONJUGATION_URL='https://tantan885-sudo.github.io/lesson_-dito/conju.html';
+const CONJUGATION_URL='https://tantan885-sudo.github.io/LemmaLangue/conju.html';
 function showVocabSection(sec){const w=sec==='words';$('vocabTab').classList.toggle('on',w);$('conjTab').classList.toggle('on',!w);$('vocabWords').classList.toggle('hide',!w);$('vocabConj').classList.toggle('hide',w);
  if(!w){const f=$('conjFrame');if(f.dataset.loaded!=='1'){f.src=CONJUGATION_URL;f.dataset.loaded='1'}}}
 /* ===== PROFILE ===== */
