@@ -1,2 +1,9 @@
-{"fr":{"A1":["fr/a1_u1.json"],"A2":[],"B1":[],"B2":[]},
- "en":{"PRE":["en/pre_u1.json"],"INT":[],"ADV":[]}}
+{
+  "fr": {
+    "A1": [],
+    "A2": ["a2_u1_lesson.json", "a2_u1_ex.json", "a2_u2_lesson.json"],
+    "B1": [],
+    "B2": []
+  },
+  "en": { "PRE": [], "INT": [], "ADV": [] }
+}
