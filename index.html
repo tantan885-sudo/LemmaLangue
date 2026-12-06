@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LemmaLangue</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/tantan885-sudo/LemmaLangue/refs/heads/main/1000036581.png">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--br:#0ea5e9;--brd:#0369a1;--brl:#e0f2fe;--gr:#22c55e;--grd:#15803d;--rd:#f43f5e;--rl:#ffe4e6;--gl:#dcfce7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#e8eef7;--mu:#94a3b8;--bd:#25324a;--brl:#0c2a43;--rl:#3b1620;--gl:#10301d}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#e8eef7;--mu:#94a3b8;--bd:#25324a;--brl:#0c2a43;--rl:#3b1620;--gl:#10301d}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Kantumruy Pro",system-ui,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:hidden}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:6px;cursor:pointer}.logo img{width:28px;height:28px;object-fit:contain}.logo b{color:var(--br)}.logo small{display:block;font-size:11px;color:var(--mu);font-weight:400}
+.stats{display:flex;gap:6px;font-weight:700;font-size:13px}
+.pill{background:var(--brl);padding:5px 10px;border-radius:14px;border:1px solid var(--bd);cursor:pointer;color:var(--tx);font-family:inherit;text-decoration:none;display:inline-block}
+main{max-width:640px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;background:var(--card);padding:6px;border-radius:16px;border:1px solid var(--bd);overflow-x:auto;margin-top:8px}
+.tab{flex:1 0 auto;border:0;background:none;color:var(--mu);padding:9px 12px;border-radius:12px;font:600 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--br);color:#fff}
+.courses .tab{font-size:15px;padding:12px}
+.banner{margin:14px 0;padding:14px;border-radius:18px;background:var(--brl);border:1px solid var(--bd);font-size:14px;line-height:1.6}
+.unit-progress{margin:14px 0;padding:18px;border:1px solid var(--bd);border-radius:20px;background:linear-gradient(135deg,var(--card),var(--brl))}
+.path{display:flex;flex-direction:column;align-items:center;gap:26px;padding:20px 0 120px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 320'%3E%3Cg opacity='.42'%3E%3Cpath fill='%2386b887' d='M0 290 Q55 250 120 293 L120 320 H0 M520 320 V292 Q580 248 640 290 V320Z'/%3E%3Cpath fill='%238b6244' d='M43 107h12v66H43z M586 152h12v68h-12z M92 251h8v42h-8z M543 51h8v42h-8z'/%3E%3Cpath fill='%234ca66b' d='M12 112 49 37 86 112z M19 87 49 26 79 87z M556 157 592 77 628 157z M563 131 592 65 621 131z M70 255 96 202 122 255z M520 55 547 1 574 55z'/%3E%3Ccircle fill='%23a3d9a5' cx='22' cy='237' r='16'/%3E%3Ccircle fill='%23a3d9a5' cx='616' cy='275' r='17'/%3E%3C/g%3E%3C/svg%3E");background-size:100% 320px;background-repeat:repeat-y;border-radius:20px}
+.continue-bar{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);box-shadow:0 -6px 20px rgba(15,23,42,.08)}
+.continue-bar button{display:block;width:100%;max-width:608px;margin:auto;padding:14px 18px;border:0;border-bottom:5px solid #15803d;border-radius:16px;background:#22c55e;color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer;text-align:left}
+.continue-bar button:active{transform:translateY(3px);border-bottom-width:2px}
+.continue-bar small{display:block;margin-top:2px;font-size:12px;font-weight:400;opacity:.9}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:240px}
+.dot{width:78px;height:78px;border-radius:50%;border:0;border-bottom:5px solid var(--brd);background:var(--br);color:#fff;font-size:32px;cursor:pointer}
+.dot:active{transform:translateY(3px);border-bottom-width:2px}
+.dot.done{background:var(--gr);border-bottom-color:var(--grd)}
+.dot.lock{background:var(--bd);border-bottom-color:#94a3b8;color:var(--mu);cursor:not-allowed;font-size:24px}
+.dot.cur{animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(14,165,233,0)}0%{box-shadow:0 0 0 0 rgba(14,165,233,.5)}}
+.lbl{margin-top:10px;background:var(--card);border:1px solid var(--bd);padding:8px 12px;border-radius:14px;font-size:12px;color:var(--mu)}
+.lbl h4{margin:3px 0;color:var(--tx);font-size:14px}.ref{font-size:10px;color:var(--brd);background:var(--brl);padding:1px 8px;border-radius:10px}
+.btn{border:0;border-bottom:4px solid var(--brd);background:var(--br);color:#fff;font:700 16px inherit;font-family:inherit;padding:12px 28px;border-radius:16px;cursor:pointer;min-width:140px}
+.btn:active{transform:translateY(3px);border-bottom-width:1px}
+.btn.g{background:var(--gr);border-bottom-color:var(--grd)}.btn.off{background:var(--bd);border-bottom-color:#94a3b8;color:var(--mu);cursor:default}.btn.r{background:var(--rd);border-bottom-color:#be123c}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.bar{flex:1;height:14px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--br);transition:width .3s}
+.x{background:none;border:0;font-size:22px;color:var(--mu);cursor:pointer}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.card small{display:block;color:var(--mu);margin-top:2px;line-height:1.5}
+.badge{display:inline-block;background:var(--brl);color:var(--brd);font-size:12px;font-weight:700;padding:3px 12px;border-radius:12px}
+.sp{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;min-width:44px;height:38px;cursor:pointer;font:700 12px inherit;font-family:inherit}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px;padding:14px;border-radius:16px;border:2px solid var(--bd);border-bottom-width:4px;background:var(--card);color:var(--tx);font:600 15px inherit;font-family:inherit;cursor:pointer}
+.opt.sel{border-color:var(--br);background:var(--brl)}.opt.ok{border-color:var(--gr);background:var(--gl);opacity:.6;cursor:default}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 .opt{text-align:center;margin:0 0 10px}
+.target{min-height:72px;padding:10px;border:2px dashed var(--bd);border-radius:16px;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.src{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{padding:10px 16px;border-radius:12px;border:2px solid var(--bd);border-bottom-width:4px;background:var(--card);color:var(--tx);font:700 15px inherit;font-family:inherit;cursor:pointer}
+.chip.used{opacity:.25;pointer-events:none}.chip.pl{background:var(--br);color:#fff;border-color:var(--brd)}
+.rd h3{margin:18px 0 6px;color:var(--brd)}.rd p{line-height:1.7;margin:8px 0}.rd ul{padding-left:20px;line-height:1.7}
+.cap{font-size:12px;color:var(--mu);border-left:3px solid var(--bd);padding:6px 10px;margin:12px 0;line-height:1.6}
+.qa{background:var(--brl);border-radius:14px;padding:12px;margin:12px 0}.qa summary{cursor:pointer;font-weight:700}
+.tm .l{flex:1;min-width:0}.tm .w{font-weight:700;font-size:17px}.tm .en{color:var(--brd);font-weight:600}.tm .km{color:var(--mu);font-size:14px}.tm i{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.tw{overflow-x:auto;margin:10px 0}table{width:100%;border-collapse:collapse;background:var(--card);font-size:13px;min-width:420px}th,td{padding:8px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}th{background:var(--brl)}
+.ai{font-size:11px;background:#fef3c7;color:#92400e;border-radius:10px;padding:2px 8px}
+.foot{position:sticky;bottom:0;margin:24px -16px 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
+.skip{background:none;border:0;color:var(--mu);font:600 14px inherit;font-family:inherit;cursor:pointer}
+#ti{cursor:text;margin-top:16px}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(100%);transition:transform .25s;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+#sheet.show{transform:none}#sheet>div{max-width:608px;margin:auto;display:flex;flex-direction:column;gap:12px}
+#sheet.ok{background:var(--gl)}#sheet.bad{background:var(--rl)}
+.vocab-unit{margin:14px 0}.vocab-unit h4{margin:0 0 8px;color:var(--brd)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:var(--card);border-radius:22px;padding:22px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;max-height:85vh;overflow:auto}
+.sum{text-align:center;padding:30px 0;display:flex;flex-direction:column;gap:18px;align-items:center}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.sg div{background:var(--brl);border-radius:16px;padding:14px;font-size:13px}.sg b{display:block;font-size:24px;margin-top:4px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:99}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+.path-animal{position:absolute;top:12px;left:50%;margin-left:var(--animal-x);font-size:32px;line-height:1;pointer-events:none;user-select:none;animation:animalPlay 1.2s ease-in-out infinite alternate}
+@keyframes animalPlay{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-9px) rotate(7deg)}}
+.reminder{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0;padding:12px;border:1px solid var(--bd);border-radius:16px;background:var(--card);font-size:13px}.reminder input{padding:7px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}.reminder small{width:100%;color:var(--mu)}
+.streak-celebration{align-items:center;overflow:hidden}.streak-flame{font-size:90px;line-height:1;transform-origin:center bottom;animation:flameIgnite 1.2s ease-out both,flameFlicker .8s 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px #f97316)}.streak-count{font-size:44px;font-weight:700;color:#f97316;animation:streakPop .5s .7s both}
+@keyframes flameIgnite{0%{opacity:0;transform:translateY(35px) scale(.2)}60%{opacity:1;transform:translateY(-8px) scale(1.25)}100%{transform:translateY(0) scale(1)}}
+@keyframes flameFlicker{from{transform:rotate(-4deg) scale(.96)}to{transform:rotate(4deg) scale(1.05)}}
+@keyframes streakPop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.streak-flame,.streak-count,.path-animal{animation:none}}
+.profile-pill{display:flex;align-items:center;gap:6px;font-weight:700}.profile-avatar img{width:26px;height:26px;object-fit:cover;border-radius:50%;vertical-align:middle}.profile-name{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-head{display:flex;align-items:center;gap:12px;text-align:left}.profile-big-avatar{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--brl);font-size:34px;flex:none;overflow:hidden}.profile-big-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-name-input{width:100%;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+.avatar-editor{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}.avatar-editor label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--mu)}.avatar-editor select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px}
+.achievement-list{display:grid;gap:8px;text-align:left}.achievement{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}.achievement.locked{opacity:.55;filter:grayscale(1)}.achievement-icon{font-size:25px}.achievement small{display:block;color:var(--mu)}
+.streak-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.streak-calendar span{padding:8px 2px;border-radius:10px;font-size:13px}.streak-calendar .weekday{color:var(--mu);font-size:11px;font-weight:700}.streak-calendar .day{border:1px solid var(--bd)}.streak-calendar .complete{background:var(--gl);border-color:var(--gr);font-weight:700}.streak-calendar .today{outline:2px solid var(--br);outline-offset:1px}.streak-calendar .empty{visibility:hidden}.calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.calendar-nav button{min-width:44px}
+.conj-frame{display:block;width:100%;height:min(65vh,720px);min-height:420px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+@media(max-width:600px){header{flex-wrap:wrap}.stats{width:100%;justify-content:space-between}main{padding:12px}.dot{width:68px;height:68px;font-size:28px}.foot{margin-left:-12px;margin-right:-12px}}
+</style>
+</head>
+<body>
+<canvas id="cf"></canvas>
+<header>
+  <div class="logo" onclick="show('home')"><img src="https://raw.githubusercontent.com/tantan885-sudo/LemmaLangue/refs/heads/main/1000036581.png" alt="logo"><span>Lemma<b>Langue</b><small id="tag">រៀនភាសា Français · English</small></span></div>
+  <div class="stats">
+    <button class="pill profile-pill" onclick="openProfile()"><span class="profile-avatar" id="profileAvatarBtn">😊</span><span class="profile-name" id="profileNameBtn">អ្នករៀន</span></button>
+    <button class="pill" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    <button class="pill" onclick="toggleMute()" id="mute">🔊</button>
+    <button class="pill" onclick="openStreak()" title="ប្រតិទិន streak">🔥 <span id="sStreak">0</span></button>
+    <span class="pill">🪷 <span id="sHearts">5</span></span>
+  </div>
+</header>
+<main>
+  <section id="home">
+    <div class="tabs courses" id="courses"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="banner" id="banner"></div>
+    <div class="reminder"><label for="reminderTime">⏰ ម៉ោងរំលឹករៀន</label><input id="reminderTime" type="time" value="19:00" onchange="changeReminderTime()"><button class="pill" id="reminderBtn" type="button" onclick="toggleReminder()">បើកការរំលឹក</button><small id="reminderStatus" aria-live="polite"></small><small>ការរំលឹកដំណើរការពេលទំព័រនេះនៅបើក និងកម្មវិធីរុករកអនុញ្ញាតការជូនដំណឹង។</small></div>
+    <div style="text-align:right"><a class="pill" href="https://t.me/MED230306" target="_blank" rel="noopener noreferrer">Support Team🤙🏼</a> <button class="pill" onclick="practice()">🎯 ហាត់ឡើងវិញ</button> <button class="pill" onclick="openVocab()">📖 បណ្ណាល័យពាក្យ</button> <button class="pill" onclick="resetAll()">↺ ចាប់ផ្តើមថ្មី</button></div>
+    <div id="goal" class="unit-progress"></div><div class="path" id="path"></div>
+    <div class="continue-bar"><button onclick="continueLearning()">▶ បន្តរៀន<small id="continueLabel"></small></button></div>
+  </section>
+  <section id="lesson" class="hide">
+    <div class="lhead"><button class="x" onclick="exitLesson()">✕</button><div class="bar"><i id="pbar"></i></div><b>🪷 <span id="lHearts">5</span></b></div>
+    <div id="step"></div>
+    <div class="foot"><button class="skip" id="skip" onclick="next()">រំលង</button><button class="btn off" id="check" onclick="check()">ពិនិត្យចម្លើយ</button></div>
+  </section>
+  <section id="summary" class="hide sum">
+    <div style="font-size:72px">🏆</div>
+    <h2 style="margin:0">អបអរសាទរ! សម្រេចបានជោគជ័យ!</h2>
+    <div class="sg"><div>ទទួលបាន XP<b id="eXp">+20</b></div><div>ភាពត្រឹមត្រូវ<b id="eAcc">100%</b></div><div style="grid-column:span 2">🔥 Day streak<b id="eStreak">1</b></div></div>
+    <button class="btn g" style="width:100%" onclick="show('home')">បន្តទៅផ្លូវរៀនវិញ ➔</button>
+  </section>
+</main>
+<div id="sheet"><div><h3 id="fTitle" style="margin:0"></h3><div id="fDet" style="font-size:14px;line-height:1.6"></div><button class="btn" id="fBtn" onclick="continueFeedback()" style="width:100%">បន្តទៅមុខទៀត</button></div></div>
+<div class="modal hide" id="heartsM"><div class="mbox"><div style="font-size:48px">🪷</div><h3 style="margin:0">អស់ផ្កាឈូកហើយ!</h3><p style="color:var(--mu);font-size:14px;margin:0">រំលឹកមេរៀន ហើយឆ្លើយសំណួរឱ្យត្រូវ ១០ ដើម្បីទទួលបានផ្កាឈូក ៥ ឡើងវិញ។</p><button class="btn g" onclick="startRecovery()">📘 រំលឹកមេរៀន</button></div></div>
+<div class="modal hide" id="vocabM" onclick="if(event.target===this)this.classList.add('hide')"><div class="mbox" style="text-align:left"><h3 style="margin:0">📖 បណ្ណាល័យពាក្យ</h3><div class="tabs" id="vocabTabs"><button class="tab on" id="vocabTab" onclick="showVocabSection('words')">Vocabulaire</button><button class="tab" id="conjTab" onclick="showVocabSection('conjugations')">Conjugaisons</button></div><div id="vocabWords"></div><div id="vocabConj" class="hide"><iframe id="conjFrame" class="conj-frame" title="Conjugaisons"></iframe></div><button class="btn" onclick="$('vocabM').classList.add('hide')">បិទ</button></div></div>
+<div class="modal hide" id="streakCelebration" role="dialog" aria-modal="true"><div class="mbox streak-celebration"><div class="streak-flame" aria-hidden="true">🔥</div><h2 style="margin:0">Day streak កើនឡើង!</h2><div class="streak-count" id="streakCelebrationCount"></div><p style="margin:0;color:var(--mu)">អបអរសាទរ! អ្នកបានបញ្ចប់មេរៀនក្នុងថ្ងៃនេះ។</p><button class="btn g" onclick="$('streakCelebration').classList.add('hide')">បន្ត</button></div></div>
+<div class="modal hide" id="streakM" onclick="if(event.target===this)this.classList.add('hide')"><div class="mbox"><h3 style="margin:0">🔥 ប្រតិទិន Day streak</h3><div style="color:var(--mu);font-size:13px;line-height:1.6">Streak កើនពេលអ្នកបញ្ចប់មេរៀនយ៉ាងហោចណាស់មួយក្នុងមួយថ្ងៃ។ បើខានរៀន ៣ ថ្ងៃជាប់គ្នា streak នឹងចាប់ផ្តើមរាប់ថ្មីពី ១។</div><div class="badge">Streak បច្ចុប្បន្ន៖ <span id="calendarStreak">0</span> ថ្ងៃ</div><div class="calendar-nav"><button class="pill" onclick="changeStreakMonth(-1)">‹</button><b id="calendarMonth"></b><button class="pill" onclick="changeStreakMonth(1)">›</button></div><div id="streakCalendar" class="streak-calendar"></div><button class="btn" onclick="$('streakM').classList.add('hide')">បិទ</button></div></div>
+<div class="modal hide" id="profileM" onclick="if(event.target===this)this.classList.add('hide')"><div class="mbox" style="text-align:left"><h3 style="margin:0;text-align:center">👤 ប្រវត្តិរូបរបស់ខ្ញុំ</h3><div class="profile-head"><div class="profile-big-avatar" id="profileAvatarPreview">😊</div><div style="flex:1"><label for="profileNameInput" style="font-weight:700">ឈ្មោះអ្នកប្រើ</label><input id="profileNameInput" class="profile-name-input" maxlength="24" placeholder="បញ្ចូលឈ្មោះរបស់អ្នក"></div></div><div><b>🎨 បង្កើតរូបតួអង្គផ្ទាល់ខ្លួន</b><div class="avatar-editor" style="margin-top:8px"><label>ពណ៌ស្បែក<select id="avatarSkin" onchange="updateCustomAvatar()"><option value="#f5c9a5">ស្បែកស្រាល</option><option value="#d99a70">ស្បែកមធ្យម</option><option value="#9b6045">ស្បែកត្នោត</option><option value="#633d32">ស្បែកខ្មៅ</option></select></label><label>ម៉ូដសក់<select id="avatarHairStyle" onchange="updateCustomAvatar()"><option value="short">សក់ខ្លី</option><option value="long">សក់វែង</option><option value="curly">សក់រួញ</option></select></label><label>ពណ៌សក់<select id="avatarHair" onchange="updateCustomAvatar()"><option value="#34251f">ត្នោតចាស់</option><option value="#171717">ខ្មៅ</option><option value="#8b5136">ត្នោត</option><option value="#d6a64f">ទង់ដែង</option><option value="#7c3aed">ស្វាយ</option><option value="#2563eb">ខៀវ</option></select></label><label>ពណ៌អាវ<select id="avatarShirt" onchange="updateCustomAvatar()"><option value="#0ea5e9">ខៀវ</option><option value="#22c55e">បៃតង</option><option value="#f43f5e">ផ្កាឈូក</option><option value="#8b5cf6">ស្វាយ</option><option value="#f59e0b">លឿង</option></select></label></div><input id="profilePhotoInput" class="hide" type="file" accept="image/*" onchange="uploadAvatar(this)"><button type="button" class="pill" style="margin-top:10px" onclick="$('profilePhotoInput').click()">📷 ប្រើរូបពីឧបករណ៍</button></div><button class="btn" onclick="saveProfile()">រក្សាទុកប្រវត្តិរូប</button><div class="sg"><div>ពិន្ទុ XP<b id="profileXp">0</b></div><div>មេរៀនបានបញ្ចប់<b id="profileLessons">0</b></div></div><h3 style="margin:4px 0 0">🏆 ពានរង្វាន់</h3><div class="achievement-list" id="achievementList"></div><button class="skip" onclick="$('profileM').classList.add('hide')">បិទ</button></div></div>
+<script>
+/* ===== CONFIG ===== */
+// ទុកទទេ = ទាញពី ./lessons/ (GitHub Pages) ឬដាក់លីង raw GitHub ដែលបញ្ចប់ដោយ /
+const LESSON_BASE='';
+const COURSES={
+ fr:{name:'Français',lang:'fr',tag:'fr-FR',flag:'🇫🇷',banner:'📘 <b>Édito (Didier FLE) — Livre &amp; Cahier</b><br>ភាសាបារាំង A1 → B2 (DELF B2) រៀនខ្លីៗបែបអន្តរកម្ម ជាមួយការអានសំឡេង។',unit:'Unité',levels:[['A1','ដំបូង'],['A2','មូលដ្ឋាន'],['B1','មធ្យម'],['B2','DELF B2']]},
+ en:{name:'English',lang:'en',tag:'en-US',flag:'🇬🇧',banner:'📗 <b>English Grammar in Use &amp; English Vocabulary in Use</b><br>ភាសាអង់គ្លេស Pre-Intermediate → Advanced រៀនខ្លីៗបែបអន្តរកម្ម ជាមួយការអានសំឡេង។',unit:'Unit',levels:[['PRE','Pre-Intermediate'],['INT','Intermediate'],['ADV','Advanced']]}};
+const L={};Object.keys(COURSES).forEach(c=>{L[c]={};COURSES[c].levels.forEach(([k])=>L[c][k]=[])});
+/* ===== កន្លែងដាក់លីងហ្វាលមេរៀន JSON (បន្ថែមលីង raw GitHub ឬឈ្មោះឯកសារក្នុង lessons/) =====
+   ១) lessons/manifest.json  →  {"fr":{"A1":["fr/a1_u1.json"],"A2":[...]},"en":{"PRE":["en/pre_u1.json"]}}
+   ២) ឬដាក់លីងផ្ទាល់ខាងក្រោម (LESSON_URLS) ដោយប្រើលីង https://raw.githubusercontent.com/... ឯកសារអាចជាទ្រង់ទ្រាយ LemmaMed (chapter+lessons) ឬ Édito (unit+sections) */
+const LESSON_URLS={
+ fr:{A1:[],A2:[
+  'https://raw.githubusercontent.com/tantan885-sudo/lesson_-dito/refs/heads/main/a2_u1_lesson.json',
+  'https://raw.githubusercontent.com/tantan885-sudo/lesson_-dito/refs/heads/main/a2_u1_ex.json',
+  'https://raw.githubusercontent.com/tantan885-sudo/lesson_-dito/refs/heads/main/a2_u2_lesson.json'],B1:[],B2:[]},
+ en:{PRE:[],INT:[],ADV:[]}};
+const CHS={};
+const getCh=(c,lv,n,title,objectives,source,km)=>CHS[c+lv+n]||(CHS[c+lv+n]={number:n,title,objectives:objectives||[],source,km});
+const pid=(c,lv,id)=>c+':'+lv+':'+id;
+const conv=(c,lv,d)=>{const h=d.chapter,ch=getCh(c,lv,h.number,h.title,h.objectives,h.source,h.km);return d.lessons.map(l=>({id:pid(c,lv,l.id),ch,ref:COURSES[c].unit+' '+h.number,title:l.title,sub:l.sub||'',icon:l.icon||'📖',steps:l.steps||[]}))};
+/* --- ទ្រង់ទ្រាយសៀវភៅ Édito (unit/sections) → steps --- */
+const KM_CAT={'Vivre':'រស់នៅ','La vie personnelle':'ជីវិតផ្ទាល់ខ្លួន','Le parcours scolaire et professionnel':'ដំណើរសិក្សា និងអាជីព','Les professions artistiques':'វិជ្ជាជីវៈសិល្បៈ','Les lieux culturels':'ទីកន្លែងវប្បធម៌','Sortir':'ចេញទៅលេង','Les activités en plein air':'សកម្មភាពខាងក្រៅ','Les activités à l’intérieur':'សកម្មភាពក្នុងផ្ទះ','Pratiquer une activité':'អនុវត្តសកម្មភាព'};
+const TB_ICON={document:'📖',grammar:'📌',vocabulary:'🔤',culture:'🏛️'};
+function tbWalk(o,fn){if(Array.isArray(o))o.forEach(x=>tbWalk(x,fn));else if(o&&typeof o==='object'){fn(o);Object.values(o).forEach(v=>{if(v&&typeof v==='object')tbWalk(v,fn)})}}
+const tbSent=t=>t.split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);
+const tbLesson=(title,ex,items,vocab)=>({t:'lesson',title,ex,items:items.map(([f,k])=>[f,k||'']),noGen:1,vocab:!!vocab});
+const tbMcq=(q,opts,c,tip)=>({t:'mcq',q,opts,c,tip:tip||opts[c]});
+function tbLessons(sec){const L2=[],hear='ចុច 🔊 ដើម្បីស្តាប់ការអាន',tr=sec.transcript||sec.dialogue;
+ if(sec.intro)L2.push(tbLesson('Introduction',hear,[[sec.intro,'']]));
+ if(tr)L2.push(tbLesson('ប្រតិចារិកសំឡេង',hear,tr.map(l=>[l.text,l.speaker])));
+ (sec.subsections||[]).forEach(x=>L2.push(tbLesson(x.title,hear,[[x.text,x.title]])));
+ if(sec.activities)L2.push(tbLesson('អត្ថបទ',hear,sec.activities.map(a=>[a.text,a.name])));
+ if(sec.places)L2.push(tbLesson('អត្ថបទ',hear,sec.places.map(a=>[a.text,a.name])));
+ if(sec.interview)L2.push(tbLesson('បទសម្ភាសន៍',hear,sec.interview.map(q=>[q.answer,q.question])));
+ [sec.info,sec.au_fait,sec.oh_le_cliche&&sec.oh_le_cliche.text].filter(Boolean).forEach(t=>L2.push(tbLesson('Au fait !',hear,[[t,'']])));
+ Object.entries(sec.word_lists||{}).forEach(([cat,w])=>L2.push(tbLesson(cat,'ពាក្យថ្មី — '+(KM_CAT[cat]||cat),w.map(x=>[x,KM_CAT[cat]||cat]),true)));
+ tbWalk(sec,o=>{if(o.pour&&o.pour.phrases)L2.push(tbLesson('Pour… '+o.pour.title,'ឃ្លាជំនួយសម្រាប់និយាយ',o.pour.phrases.map(x=>[x,o.pour.title]),true))});
+ return L2}
+function tbGram(sec){const G=[],Q=[],f=sec.fonctionnement,pp=sec.participes_passes;
+ if(sec.id==='grammar_1'&&f&&f.avoir&&f.etre&&f.pronominaux&&pp){
+  G.push({t:'gram',title:'Le passé composé — ការបង្កើត',ex:f.emploi+' '+f.formation,head:['Auxiliaire','Règle','Exemple'],rows:[['avoir',f.avoir.rule,f.avoir.examples[0],f.avoir.examples[0]],['être',f.etre.rule,f.etre.examples[0],f.etre.examples[0]],['se… (pronominaux)',f.pronominaux.rule,f.pronominaux.examples[0],f.pronominaux.examples[0]]]});
+  const rg=[];pp.regular.forEach(r=>r.examples.forEach(e=>rg.push(e)));
+  G.push({t:'gram',title:'Participes passés',ex:'ទម្រង់ទៀងទាត់ និងមិនទៀងទាត់',head:['Infinitif','Participe passé',''],rows:rg.concat(pp.irregular).map(([a,b])=>[a,b,'',b])});
+  const allPP=[...new Set(pp.irregular.concat(rg).map(x=>x[1]))];
+  shuf(rg.concat(pp.irregular)).slice(0,10).forEach(([a,b])=>{const o=shuf(shuf(allPP.filter(x=>x!==b)).slice(0,3).concat(b));Q.push(tbMcq('Participe passé de « '+a+' » ?',o,o.indexOf(b)))});
+  const av=['manger','faire','lire','écrire','choisir','jouer','prendre','avoir'];
+  shuf(f.etre.verbs).slice(0,5).forEach(v=>{const o=shuf(shuf(av).slice(0,3).concat(v));Q.push(tbMcq('Quel verbe se conjugue avec « être » ?',o,o.indexOf(v),v+' → être'))});
+  Q.push(tbMcq('Les verbes pronominaux se conjuguent avec…',['avoir','être'],1))}
+ if(sec.id==='grammar_2'&&f&&Array.isArray(f.negation_table)&&f.place_of_negation){
+  G.push({t:'gram',title:'La négation',ex:'ទម្រង់អវិជ្ជមាន',head:['អត្ថន័យ','Affirmatif','Négatif'],rows:f.negation_table.map(r=>[r.meaning,r.affirmative_word,r.negative_form,r.negative_examples[0]])});
+  const q=f.place_of_negation;
+  G.push({t:'gram',title:'La place de la négation',ex:q.attention,head:['Temps','Règle','Exemple'],rows:[['Présent',q.present.rule,q.present.examples[0],q.present.examples[0]],['Passé composé',q.passe_compose.rule,q.passe_compose.examples[0],q.passe_compose.examples[0]]]});
+  const pr=[];f.negation_table.forEach(r=>r.affirmative_examples.forEach((a,i)=>pr.push([a,r.negative_examples[i]])));
+  pr.forEach(([a,n])=>{const o=shuf(shuf(pr.map(x=>x[1]).filter(x=>x!==n)).slice(0,3).concat(n));Q.push(tbMcq('ទម្រង់អវិជ្ជមាន៖ '+a,o,o.indexOf(n)))})}
+ if(sec.id==='grammar_3'&&f&&Array.isArray(f.table))G.push({t:'gram',title:'Les indicateurs de temps',ex:'ជ្រើសរើសពាក្យតាមអត្ថន័យ',head:['On utilise','Pour indiquer',''],rows:f.table.map(r=>[r.on_utilise,r.pour_indiquer,'',r.on_utilise])});
+ if(f&&f.conjugation_table){const ps=['je','tu','il / elle','nous','vous','ils / elles'];
+  G.push({t:'gram',title:sec.title,ex:f.emploi+' '+f.formation,head:['Personne','Verbe','Forme'],rows:Object.entries(f.conjugation_table).flatMap(([v,fs])=>fs.map((x,i)=>[ps[i],v,x,ps[i]+' '+x]))})}
+ if(f&&f.emploi&&typeof f.emploi==='object'&&f.emploi.y&&f.emploi.en)G.push({t:'gram',title:sec.title,ex:'',head:['Pronom','Règle','Exemple'],rows:['y','en'].map(k=>[k,f.emploi[k].rule,f.emploi[k].examples[0],f.emploi[k].examples[0]])});
+ if(f&&typeof f.rule==='string')G.push({t:'lesson',title:sec.title,ex:f.rule,items:(f.examples||[]).map(x=>[x,'']),noGen:1});
+ return{G,Q}}
+function tbQuiz(sec){const out=[];
+ tbWalk(sec,o=>{const its=Array.isArray(o.items)?o.items:[];
+  its.filter(i=>typeof i.answer==='boolean').forEach(i=>out.push(tbMcq('Vrai ou faux ? '+i.text,['Vrai','Faux'],i.answer?0:1)));
+  its.filter(i=>typeof i.answer==='string'&&(typeof i.text==='string'||i.verb)).forEach(i=>{const pm=i.text||((i.verb||'')+' → '+(i.person||''));
+   if(Array.isArray(o.choices)){const x=shuf(shuf(o.choices.filter(y=>y!==i.answer)).slice(0,3).concat(i.answer));out.push({t:'fill',s:pm,tr:'ជ្រើសពាក្យត្រឹមត្រូវ',opts:x,c:x.indexOf(i.answer),tip:i.answer})}
+   else{const w=i.answer.split(' ');out.push({t:'bank',q:'រៀបប្រយោគ៖ '+pm,words:shuf(w),ans:w,tip:i.answer})}});
+  if(o.question&&o.options&&typeof o.answer==='string'&&o.options[o.answer]){const ks=Object.keys(o.options);out.push(tbMcq(o.question,ks.map(k=>o.options[k]),ks.indexOf(o.answer)))}
+  if(o.options&&Array.isArray(o.order)){const w=o.order.map(k=>o.options[k]);out.push({t:'bank',q:o.instruction||'តម្រៀបតាមលំដាប់',words:shuf(w),ans:w,tip:w.join(' → ')})}
+  if(o.left&&o.right&&o.answer&&typeof o.answer==='object')out.push({t:'match',title:'ផ្គូផ្គងពាក្យ/ឃ្លា',pairs:Object.keys(o.left).map(k=>[o.left[k],o.right[o.answer[k]]])})});
+ return out}
+function tbDictation(sec){const tr=sec.transcript||sec.dialogue;if(!tr)return[];
+ const Sx=[].concat(...tr.map(l=>tbSent(l.text)));
+ const bank=Sx.filter(x=>{const n=x.split(' ').length;return n>=3&&n<=8&&!/[«»"]/.test(x)}).slice(0,4).map(x=>{const w=x.split(' ');return{t:'bank',q:'រៀបប្រយោគតាមលំដាប់ត្រឹមត្រូវ',words:shuf(w),ans:w,tip:x}});
+ return bank.concat(Sx.filter(x=>x.length<38&&x.split(' ').length>=2).slice(0,3).map(x=>({t:'type',say:x,ans:x,tip:x})))}
+function convertTextbook(c,lv,d){const un=d.unit,ch=getCh(c,lv,un.number,un.title,un.objectives,'Édito · '+(d.book||'Livre / Cahier'));
+ return d.sections.map(sec=>{const g=tbGram(sec),steps=[].concat(tbLessons(sec),g.G,g.Q,tbQuiz(sec),tbDictation(sec));
+  if(!steps.length)steps.push(tbLesson(sec.title,'',[[sec.title,'']]));
+  return{id:pid(c,lv,'u'+un.number+'_'+sec.id),ch,ref:'Unité '+un.number+' · '+(sec.type==='grammar'?'Grammaire':sec.type==='vocabulary'?'Vocabulaire':sec.id),title:sec.title,sub:'ទំព័រ '+sec.page,icon:TB_ICON[sec.type]||'📖',steps}})}
+function normalize(c,lv,d){
+ if(d&&Array.isArray(d.sections)&&d.unit)return convertTextbook(c,lv,d);
+ if(d&&d.chapter&&Array.isArray(d.lessons))return conv(c,lv,d);
+ const a=Array.isArray(d)?d:Array.isArray(d&&d.lessons)?d.lessons:[d];
+ return a.filter(u=>u&&Array.isArray(u.steps)).map(u=>({id:pid(c,lv,u.id),ch:getCh(c,lv,u.unitNumber||0,u.unitTitle||u.title,[],u.source),ref:u.ref||'',title:u.title,sub:u.sub||'',icon:u.icon||'📖',steps:u.steps}))}
+function addUnits(c,lv,us){us.forEach(u=>{const A=L[c][lv],ex=A.find(x=>x.id===u.id);
+ if(!ex)A.push(u);else{const seen=new Set(ex.steps.map(x=>JSON.stringify(x)));u.steps.forEach(x=>{const k=JSON.stringify(x);if(!seen.has(k)){ex.steps.push(x);seen.add(k)}})}})}
+const getJson=async(u,b)=>{try{const r=await fetch(/^https?:/.test(u)?u:b+u,{cache:'no-cache'});if(!r.ok)throw 0;return await r.json()}catch(e){return null}};
+async function loadLessons(){
+ $('path').innerHTML='<p style="text-align:center;color:var(--mu)">កំពុងទាញមេរៀន…</p>';
+ const b=LESSON_BASE||'lessons/',jobs=[];let m={};
+ try{const r=await fetch(b+'manifest.json',{cache:'no-cache'});if(r.ok)m=await r.json()}catch(e){}
+ const add=(c,lv,fs)=>L[c]&&L[c][lv]&&Array.isArray(fs)&&fs.forEach(f=>jobs.push(getJson(f,b).then(d=>({c,lv,d}))));
+ Object.entries(m).forEach(([c,lvs])=>Object.entries(lvs||{}).forEach(([lv,fs])=>add(c,lv,fs)));
+ Object.entries(LESSON_URLS).forEach(([c,lvs])=>Object.entries(lvs).forEach(([lv,fs])=>add(c,lv,fs)));
+ let ok=0,bad=0;(await Promise.all(jobs)).forEach(({c,lv,d})=>{if(!d){bad++;return}try{addUnits(c,lv,normalize(c,lv,d));ok++}catch(e){bad++}});
+ if(!ok)toast('មិនអាចទាញមេរៀនបានទេ សូមពិនិត្យអ៊ីនធឺណិត');else if(bad)toast('មិនអាចទាញឯកសារមេរៀន '+bad+' បានទេ')}
+/* ===== STATE ===== */
+const KEY='lemmalangue_v1';
+const def=()=>({streak:0,last:'',xp:0,hearts:5,muted:false,theme:'light',course:'fr',lv:{fr:'A1',en:'PRE'},done:[],lastUnit:'',profile:{name:'អ្នករៀន',avatar:'😊'},completedDays:[],reminderEnabled:false,reminderTime:'19:00',reminderSentDate:''});
+let S=def(),U=null,idx=0,sel=null,placed=[],mSel=null,mDone=0,right=0,asked=0,combo=0,recovery=false,recovered=false,rBack=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+S.lv=Object.assign({fr:'A1',en:'PRE'},S.lv||{});if(!COURSES[S.course])S.course='fr';S.done=Array.isArray(S.done)?S.done:[];S.completedDays=Array.isArray(S.completedDays)?S.completedDays:[];S.last=typeof S.last==='string'?S.last:'';S.profile=S.profile&&typeof S.profile==='object'?S.profile:{};S.profile.name=typeof S.profile.name==='string'&&S.profile.name.trim()?S.profile.name.trim():'អ្នករៀន';S.profile.avatar=typeof S.profile.avatar==='string'?S.profile.avatar:'😊';let profileAvatar=S.profile.avatar;
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const C=()=>COURSES[S.course],cur=()=>L[S.course][S.lv[S.course]]||[],ALL=()=>Object.values(L).flatMap(c=>Object.values(c).flat());
+/* ===== AUDIO ===== */
+let ac=null;
+function unlockAudio(){try{const A=window.AudioContext||window.webkitAudioContext;if(!ac&&A)ac=new A();if(ac&&ac.state==='suspended')ac.resume()}catch(e){}}
+document.addEventListener('pointerdown',unlockAudio,{passive:true});
+function beep(t){if(S.muted)return;try{unlockAudio();if(!ac)return;
+ const q={click:[[450,0,.05]],correct:[[523,0,.1],[659,.08,.1],[784,.16,.15]],wrong:[[180,0,.12],[120,.1,.15]],win:[[523,0,.2],[659,.09,.2],[784,.18,.2],[1046,.27,.3]]}[t];
+ q.forEach(([f,d,l])=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;o.type=t==='wrong'?'sawtooth':'triangle';o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+l);o.start(n);o.stop(n+l)})}catch(e){}}
+let VOICES=[];
+function loadVoices(){try{VOICES=speechSynthesis.getVoices()}catch(e){}}
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;z-index:99;max-width:90%;text-align:center';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3500)}
+function speak(t,r=1){
+ if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){toast('ឧបករណ៍នេះមិនគាំទ្រការអានសំឡេងទេ');return}
+ const txt=String(t).replace(/\s*\([^)]*\)/g,'').replace(/[†*]/g,'').replace(/\s+/g,' ').trim();if(!txt)return;
+ const code=C().lang,tag=C().tag;
+ try{speechSynthesis.cancel();speechSynthesis.resume();loadVoices();
+  const vs=VOICES.filter(v=>String(v.lang||'').replace('_','-').toLowerCase().startsWith(code)),v=vs.find(x=>String(x.lang).replace('_','-').toLowerCase()===tag.toLowerCase())||vs[0];
+  if(!v){toast('រកមិនឃើញសំឡេង '+C().name+' ក្នុងឧបករណ៍ទេ — សូមដំឡើងក្នុង Settings > Text-to-speech');return}
+  const u=new SpeechSynthesisUtterance(txt);u.lang=tag;u.voice=v;u.rate=r;
+  setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},80)}catch(e){toast('មិនអាចអានសំឡេងបានទេ')}}
+function toggleTheme(){S.theme=S.theme==='dark'?'light':'dark';save();stats()}
+function toggleMute(){S.muted=!S.muted;save();stats()}
+function stats(){$('sStreak').textContent=liveStreak();$('sHearts').textContent=S.hearts;$('lHearts').textContent=S.hearts;$('mute').textContent=S.muted?'🔇':'🔊';$('themeBtn').textContent=S.theme==='dark'?'☀️':'🌙';document.documentElement.dataset.theme=S.theme;setAvatar($('profileAvatarBtn'),S.profile.avatar);$('profileNameBtn').textContent=S.profile.name}
+function show(v){if(v!=='summary'){clearTimeout(celT);$('streakCelebration').classList.add('hide')}['home','lesson','summary'].forEach(x=>$(x).classList.toggle('hide',x!==v));$('sheet').classList.remove('show');stats();if(v==='home')renderPath();if(v==='summary')confetti();window.scrollTo(0,0)}
+function setCourse(c){beep('click');S.course=c;save();renderPath()}
+function setLevel(l){beep('click');S.lv[S.course]=l;save();renderPath()}
+/* ===== HOME ===== */
+function continueUnit(){const us=cur(),last=us.find(u=>u.id===S.lastUnit);
+ if(last&&!S.done.includes(last.id)&&last.steps.length)return last;
+ return us.find((u,i)=>!S.done.includes(u.id)&&u.steps.length&&(i===0||S.done.includes(us[i-1].id)))||null}
+function continueLearning(){const u=continueUnit();if(u)start(u.id)}
+function renderGoal(){const g=$('goal'),u=continueUnit()||cur()[0],m=u&&u.ch;
+ g.innerHTML=m?`<h3 style="margin:0">${C().unit} ${esc(m.number)} – ${esc(m.title)}</h3>${m.km?`<div style="color:var(--mu);font-size:13px">${esc(m.km)}</div>`:''}<ul style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mu)">${(m.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul>${m.source?`<small style="display:block;margin-top:8px;color:var(--mu)">📚 ${esc(m.source)}</small>`:''}`:'<h3 style="margin:0">មេរៀននឹងមកដល់ឆាប់ៗនេះ</h3>'}
+function renderPath(){
+ $('courses').innerHTML=Object.entries(COURSES).map(([k,c])=>`<button class="tab ${k===S.course?'on':''}" onclick="setCourse('${k}')">${c.flag} ${c.name}</button>`).join('');
+ $('tabs').innerHTML=C().levels.map(([k,n])=>`<button class="tab ${k===S.lv[S.course]?'on':''}" onclick="setLevel('${k}')">${S.course==='fr'?`Édito ${k}<br><small style="font-weight:400;font-size:10px">${esc(n)}</small>`:esc(n)}</button>`).join('');
+ $('banner').innerHTML=C().banner;renderGoal();
+ const nx=continueUnit();$('continueLabel').textContent=nx?`${nx.ref} · ${nx.title}`:'បានបញ្ចប់មេរៀនដែលអាចរៀនបានទាំងអស់';
+ const us=cur(),off=[0,40,65,40,0,-40,-65,-40];
+ $('path').innerHTML=us.length?us.map((u,i)=>{const done=S.done.includes(u.id),open=(i===0||S.done.includes(us[i-1].id))&&u.steps.length;
+  const b=done?`<button class="dot done" onclick="start('${esc(u.id)}')">✓</button>`:open?`<button class="dot cur" onclick="start('${esc(u.id)}')">${esc(u.icon)}</button>`:`<button class="dot lock" disabled>🔒</button>`;
+  const head=(!i||us[i-1].ch!==u.ch)?`<div class="unit-progress" style="align-self:stretch;margin:0"><b>${C().unit} ${esc(u.ch.number)} – ${esc(u.ch.title)}</b>${u.ch.source?`<div style="font-size:12px;color:var(--mu)">📚 ${esc(u.ch.source)}</div>`:''}</div>`:'';
+  return `${head}<div class="node" style="transform:translateX(${off[i%8]}px)"><span class="path-animal" style="--animal-x:${off[i%8]>0?'-135px':'100px'};animation-delay:-${i%4*.3}s" aria-hidden="true">${['🐰','🐱','🐶','🐵','🦊','🐻'][i%6]}</span>${b}<div class="lbl"><span class="ref">${esc(u.ref)}</span><h4>${esc(u.title)}</h4>${esc(u.sub)}</div></div>`}).join(''):'<p style="text-align:center;color:var(--mu)">មេរៀននឹងមកដល់ឆាប់ៗនេះ</p>'}
+/* ===== SESSION ===== */
+const PASSIVE=['read','terms','table','lesson','gram'];
+function start(id){beep('click');const u=ALL().find(x=>x.id===id);if(!u||!u.steps.length)return;if(S.hearts<=0){$('heartsM').classList.remove('hide');return}
+ S.lastUnit=u.id;save();U={id:u.id,steps:buildSession(u)};idx=0;right=0;asked=0;combo=0;show('lesson');render()}
+const pool=()=>Object.values(L[S.course]).flat().flatMap(u=>u.steps.filter(s=>s.t==='terms').flatMap(s=>s.items));
+function termQuiz(u,n=8){
+ const mine=u.steps.filter(s=>s.t==='terms').flatMap(s=>s.items).filter(i=>i.w&&i.km),P=pool(),out=[];
+ const pick=(key,v)=>{const w=shuf([...new Set(P.map(p=>p[key]).filter(x=>x&&x!==v))]).slice(0,3),o=shuf(w.concat(v));return[o,o.indexOf(v)]};
+ shuf(mine).slice(0,n).forEach((it,k)=>{const tip=it.w+' = '+it.km;
+  if(k%3===0){const[o,c]=pick('km',it.km);out.push({t:'mcq',q:'🎧 ស្តាប់ ហើយជ្រើសន័យ',say:it.w,auto:1,opts:o,c,tip})}
+  else if(k%3===1){const[o,c]=pick('w',it.w);out.push({t:'mcq',q:`“${it.km}” ជាភាសា ${C().name} គឺ?`,opts:o,c,tip})}
+  else if(it.w.length<40)out.push({t:'type',say:it.w,ans:it.w,tip})});
+ return out}
+const okItem=i=>!/[→\/]/.test(i[0]);
+const lItems=steps=>steps.filter(s=>s.t==='lesson'&&!s.noGen).flatMap(s=>s.items).filter(i=>i[1]&&okItem(i));
+function genQuiz(u){const P=Object.values(L[S.course]).flat().flatMap(x=>lItems(x.steps)),gen=[];
+ const o4=(a,k)=>shuf(shuf([...new Set(P.map(i=>i[k]))].filter(v=>v!==a)).slice(0,3).concat(a));
+ lItems(u.steps).forEach(([fr,km])=>{const a=o4(km,1);gen.push({t:'mcq',q:'🎧 ស្តាប់ ហើយជ្រើសន័យ',say:fr,auto:1,opts:a,c:a.indexOf(km),tip:fr+' = '+km});
+  const b=o4(fr,0);gen.push({t:'mcq',q:km+' ជាភាសា '+C().name+' គឺ?',say:fr,opts:b,c:b.indexOf(fr),tip:fr});
+  const w=fr.split(' ');if(fr.length<38&&Math.random()<.5)gen.push({t:'type',say:fr,ans:fr,tip:km});
+  if(w.length>=2&&w.length<=7){const ex=shuf(P).slice(0,2).map(i=>shuf(i[0].split(' '))[0]);gen.push({t:'bank',q:'រៀបប្រយោគ៖ '+km,words:shuf(w.concat(ex)),ans:w,tip:fr})}});
+ return gen}
+function buildSession(u){return u.steps.filter(s=>PASSIVE.includes(s.t)).concat(shuf(u.steps.filter(s=>!PASSIVE.includes(s.t)).concat(termQuiz(u),shuf(genQuiz(u)).slice(0,14))))}
+function practice(){
+ const us=cur().filter(u=>S.done.includes(u.id));if(!us.length){toast('ត្រូវបញ្ចប់មេរៀនមួយជាមុនសិន');return}
+ if(S.hearts<=0){$('heartsM').classList.remove('hide');return}
+ const ok=['mcq','tf','multi','order','type','fill','bank'],st=shuf(us.flatMap(u=>u.steps.filter(s=>ok.includes(s.t)).concat(termQuiz(u,6),genQuiz(u))));
+ if(!st.length)return;U={id:'practice',steps:st.slice(0,16).map(s=>Object.assign({},s))};idx=0;right=0;asked=0;combo=0;show('lesson');render()}
+function blocks(bs){return(bs||[]).map(b=>b.h?`<h3>${esc(b.h)}</h3>`:b.p?`<p>${esc(b.p)}</p>`:b.li?`<ul>${b.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:b.cap?`<div class="cap">${esc(b.cap)}</div>`:b.qa?`<details class="qa"><summary>Q: ${esc(b.qa[0])}</summary><p><b>A:</b> ${esc(b.qa[1])}</p></details>`:'').join('')}
+const termCard=i=>`<div class="card tm"><div class="l"><div class="w">${esc(i.w)}</div>${i.en?`<div class="en">${esc(i.en)}</div>`:''}<div class="km">${esc(i.km||'')}</div>${i.ex?`<i>${esc(i.ex)}</i>`:''}</div><div style="display:flex;flex-direction:column;gap:4px"><button class="sp" data-s="${esc(i.w)}" data-r="1">🔊</button><button class="sp" data-s="${esc(i.w)}" data-r=".6">🐢</button></div></div>`;
+function setBtn(on,txt){const c=$('check');c.className='btn '+(on?'g':'off');if(txt)c.textContent=txt}
+function render(){
+ $('sheet').classList.remove('show');const st=U.steps[idx];
+ const order=['mcq','multi','fill'].includes(st.t)?shuf(st.opts.map((_,i)=>i)):[];sel=st.t==='multi'?new Set():null;placed=[];mSel=null;mDone=0;
+ $('pbar').style.width=((idx+1)/U.steps.length*100)+'%';stats();
+ $('skip').classList.toggle('hide',recovery||PASSIVE.includes(st.t)||['match','open'].includes(st.t));
+ setBtn(PASSIVE.includes(st.t)||st.t==='open',PASSIVE.includes(st.t)?'យល់ហើយ បន្ត!':st.t==='open'?'បង្ហាញចម្លើយ':st.t==='match'?'បន្តទៀត':'ពិនិត្យចម្លើយ');
+ const el=$('step'),sp=(s,l)=>s?`<button class="sp" data-s="${esc(s)}" data-r="1">🔊</button>`:'';
+ if(st.t==='read')el.innerHTML=`<span class="badge">📖 អានមេរៀន</span><h2>${esc(st.title)}</h2><div class="rd">${blocks(st.blocks)}</div>`;
+ else if(st.t==='terms')el.innerHTML=`<span class="badge">🔤 ពាក្យថ្មី</span><h2>${esc(st.title||'Vocabulaire')}</h2>`+st.items.map(termCard).join('');
+ else if(st.t==='table')el.innerHTML=`<span class="badge">📊 តារាង</span><h2>${esc(st.title)}</h2><div class="tw"><table><tr>${st.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${st.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join('')}</tr>`).join('')}</table></div>${st.note?`<div class="cap">${esc(st.note)}</div>`:''}`;
+ else if(st.t==='lesson')el.innerHTML=`<span class="badge">📘 Micro-lesson</span><h2>${esc(st.title)}</h2><p style="color:var(--mu)">${esc(st.ex)}</p>`+st.items.map(([f,k])=>`<div class="card"><div><b>${esc(f)}</b><small>${esc(k)}</small></div><div style="display:flex;gap:6px"><button class="sp" data-s="${esc(f)}" data-r="1">🔊</button><button class="sp" data-s="${esc(f)}" data-r=".6">🐢</button></div></div>`).join('');
+ else if(st.t==='gram')el.innerHTML=`<span class="badge">📌 Point Grammaire</span><h2>${esc(st.title)}</h2><p style="color:var(--mu)">${esc(st.ex)}</p><div class="tw"><table><tr>${st.head.map(h=>`<th>${esc(h)}</th>`).join('')}<th></th></tr>${st.rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td style="color:var(--br);font-weight:700">${esc(r[1])}</td><td style="color:var(--grd);font-weight:700">${esc(r[2])}</td><td><button class="sp" data-s="${esc(r[3])}" data-r="1">🔊</button></td></tr>`).join('')}</table></div>`;
+ else if(st.t==='fill')el.innerHTML=`<span class="badge">✍️ បំពេញចន្លោះ</span><div class="card" style="display:block;margin-top:14px"><b style="font-size:20px">${esc(st.s)}</b><small>${esc(st.tr)}</small></div><div class="grid2">${order.map(i=>`<button class="opt" data-o="${i}">${esc(st.opts[i])}</button>`).join('')}</div>`;
+ else if(st.t==='open')el.innerHTML=`<span class="badge">💬 សំណួរគិតពិចារណា</span><h2>${esc(st.q)}</h2><p style="color:var(--mu)">គិតចម្លើយជាមុន រួចចុច «បង្ហាញចម្លើយ»។</p>`;
+ else if(st.t==='mcq'||st.t==='multi')el.innerHTML=`<span class="badge">${st.t==='multi'?'☑️ ជ្រើសចម្លើយត្រឹមត្រូវទាំងអស់':'❓ Quiz'}</span><h2>${esc(st.q)} ${sp(st.say)}</h2>`+order.map(i=>`<button class="opt" data-o="${i}">${esc(st.opts[i])}</button>`).join('');
+ else if(st.t==='tf')el.innerHTML=`<span class="badge">✅ ពិត ឬ មិនពិត</span><h2>${esc(st.q)}</h2><div class="grid2"><button class="opt" data-o="1">ពិត (True)</button><button class="opt" data-o="0">មិនពិត (False)</button></div>`;
+ else if(st.t==='order'||st.t==='bank'){const IT=st.words||st.items;st._w=shuf(IT.map((_,i)=>i));el.innerHTML=`<span class="badge">🧩 តម្រៀបតាមលំដាប់</span><h2>${esc(st.q)}</h2><div class="target" id="tg"></div><div class="src">${st._w.map(i=>`<button class="chip" id="w${i}" data-w="${i}">${esc(IT[i])}</button>`).join('')}</div>`}
+ else if(st.t==='type'){el.innerHTML=`<span class="badge">⌨️ វាយអ្វីដែលឮ</span><h2>ស្តាប់ ហើយវាយជាភាសា ${C().name}</h2><button class="sp" style="width:64px;height:64px;font-size:28px" data-s="${esc(st.say)}" data-r="1">🔊</button> <button class="sp" data-s="${esc(st.say)}" data-r=".6">🐢</button><input id="ti" class="opt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…" oninput="setBtn(this.value.trim().length>0)">`;setTimeout(()=>speak(st.say),300)}
+ else if(st.t==='match'){const km=shuf(st.pairs.map(p=>p[1]));el.innerHTML=`<span class="badge">🔄 ផ្គូផ្គង</span><h2>${esc(st.title||'')}</h2><div class="grid2" style="align-items:start"><div>${st.pairs.map((p,i)=>`<button class="opt" data-f="${i}" style="text-align:center">${esc(p[0])}</button>`).join('')}</div><div>${km.map(k=>`<button class="opt" data-k="${esc(k)}" style="text-align:center">${esc(k)}</button>`).join('')}</div></div>`}
+ if(st.auto&&st.say)setTimeout(()=>speak(st.say),350)}
+document.addEventListener('keydown',e=>{
+ if(!$('streakCelebration').classList.contains('hide'))return;
+ if(!$('summary').classList.contains('hide')&&(e.code==='Space')){e.preventDefault();show('home');return}
+ if($('lesson').classList.contains('hide'))return;
+ if(e.key==='Enter'){e.preventDefault();$('sheet').classList.contains('show')?continueFeedback():check();return}
+ if(e.target.matches('input,textarea,select'))return;
+ if(e.code==='Space'){const fb=$('sheet').classList.contains('show'),st=U&&U.steps[idx];e.preventDefault();if(fb)continueFeedback();else if(st&&PASSIVE.includes(st.t))check()}});
+$('step').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=U.steps[idx];
+ if(b.dataset.s){speak(b.dataset.s,+b.dataset.r||1);return}
+ if(b.dataset.o!==undefined){beep('click');const o=+b.dataset.o;
+  if(st.t==='multi'){sel.has(o)?sel.delete(o):sel.add(o);b.classList.toggle('sel',sel.has(o));setBtn(sel.size>0);return}
+  sel=o;$('step').querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('sel',x===b));setBtn(true);return}
+ if(b.dataset.w!==undefined){beep('click');const i=+b.dataset.w,p=placed.indexOf(i);p>=0?placed.splice(p,1):placed.push(i);drawBank(st);return}
+ if(b.dataset.p!==undefined){beep('click');placed.splice(+b.dataset.p,1);drawBank(st);return}
+ if(b.dataset.f!==undefined){speak(st.pairs[+b.dataset.f][0]);mSel=b;$('step').querySelectorAll('[data-f]:not(:disabled)').forEach(x=>x.classList.toggle('sel',x===b));return}
+ if(b.dataset.k!==undefined){if(!mSel)return;const f=mSel,pr=st.pairs[+f.dataset.f];
+  if(pr[1]===b.dataset.k){beep('correct');[f,b].forEach(x=>{x.disabled=true;x.className='opt ok'});if(++mDone===st.pairs.length)setBtn(true)}
+  else{beep('wrong');f.classList.remove('sel')}mSel=null}});
+function drawBank(st){const IT=st.words||st.items;$('tg').innerHTML=placed.map((i,k)=>`<button class="chip pl" data-p="${k}">${esc(IT[i])}</button>`).join('');IT.forEach((_,i)=>$('w'+i).classList.toggle('used',placed.includes(i)));setBtn(placed.length>0)}
+function check(){if(!U||$('sheet').classList.contains('show')||$('check').classList.contains('off'))return;const st=U.steps[idx],sh=$('sheet');
+ if(PASSIVE.includes(st.t)||st.t==='match'){next();return}
+ if(st.t==='open'){sh.className='show ok';$('fBtn').className='btn g';$('fTitle').textContent='📖 ចម្លើយ';$('fDet').textContent=st.a;return}
+ let ok,ans;
+ if(st.t==='order'||st.t==='bank'){const IT=st.words||st.items,A=st.ans||st.items;ans=A.join(st.ans?' ':' → ');ok=placed.map(i=>IT[i]).join('|')===A.join('|')}
+ else if(st.t==='type'){ans=st.ans;ok=norm($('ti').value)===norm(ans)}
+ else if(st.t==='tf'){if(sel===null)return;ans=st.a?'True':'False';ok=(sel===1)===!!st.a}
+ else if(st.t==='multi'){ans=st.cs.map(i=>st.opts[i]).join(' · ');ok=st.cs.slice().sort().join()===[...sel].sort().join()}
+ else{if(sel===null)return;ok=sel===st.c;ans=st.opts[st.c]}
+ asked++;if(ok)right++;if(!ok&&(!st._r||recovery))U.steps.push(Object.assign({},st,{_r:recovery?0:1}));
+ sh.className='show '+(ok?'ok':'bad');$('fBtn').className='btn '+(ok?'g':'r');$('fBtn').textContent='បន្តទៅមុខទៀត';
+ $('fTitle').textContent=ok?'🎉 អស្ចារ្យណាស់! ត្រឹមត្រូវ':'😅 មិនទាន់ត្រូវទេ!';
+ $('fDet').innerHTML=(ok?'':`ចម្លើយត្រឹមត្រូវ៖ <b>${esc(ans)}</b><br>`)+esc(st.tip||'');
+ beep(ok?'correct':'wrong');combo=ok?combo+1:0;if(ok&&combo>=3)$('fTitle').textContent+=' 🔥×'+combo;
+ if(recovery){
+  if(ok&&right>=10){S.hearts=5;save();stats();recovered=true;$('fTitle').textContent='🎉 អ្នកទទួលបានផ្កាឈូក ៥ វិញ';$('fDet').textContent='អ្នកឆ្លើយត្រូវ ១០ សំណួរ។ បន្តមេរៀនបានហើយ។';$('fBtn').textContent='ត្រឡប់ទៅមេរៀន'}
+  else $('fDet').innerHTML+=(ok?'':'<br>')+`<b>ត្រឹមត្រូវ៖ ${right}/10</b>`}
+ else if(!ok){S.hearts=Math.max(0,S.hearts-1);save();stats();if(S.hearts<=0)setTimeout(()=>$('heartsM').classList.remove('hide'),700)}}
+function next(){if(!U||(S.hearts<=0&&!$('heartsM').classList.contains('hide')))return;beep('click');$('sheet').classList.remove('show');idx++;idx>=U.steps.length?finish():render()}
+const dk=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+function gapDays(){if(!S.last)return Infinity;const[a,b,c]=S.last.split('-').map(Number),n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(a,b-1,c))/864e5)}
+const liveStreak=()=>gapDays()>=4?0:(Number(S.streak)||0);
+let celT=null;
+function recordDay(){const t=dk(new Date());if(!S.completedDays.includes(t))S.completedDays.push(t);
+ if(S.last!==t){const g=gapDays();S.streak=(g<1||g>=4)?1:(Number(S.streak)||0)+1;S.last=t;return true}return false}
+let streakMonth=new Date();
+function renderStreakCalendar(){const y=streakMonth.getFullYear(),m=streakMonth.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+ let mn;try{mn=new Intl.DateTimeFormat('km-KH',{month:'long',year:'numeric'}).format(first)}catch(e){mn=(m+1)+'/'+y}
+ $('calendarMonth').textContent=mn;$('calendarStreak').textContent=liveStreak();
+ let h=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span class="weekday">${d}</span>`).join('');
+ for(let i=0;i<first.getDay();i++)h+='<span class="empty"></span>';
+ for(let d=1;d<=days;d++){const k=dk(new Date(y,m,d)),dn=S.completedDays.includes(k),td=k===dk(new Date());h+=`<span class="day ${dn?'complete':''} ${td?'today':''}">${dn?'🔥 ':''}${d}</span>`}
+ $('streakCalendar').innerHTML=h}
+function openStreak(){beep('click');streakMonth=new Date();renderStreakCalendar();$('streakM').classList.remove('hide')}
+function changeStreakMonth(d){streakMonth=new Date(streakMonth.getFullYear(),streakMonth.getMonth()+d,1);renderStreakCalendar()}
+function finish(){beep('win');let inc=false;const real=U.id!=='practice'&&U.id!=='recovery';
+ if(real){if(!S.done.includes(U.id))S.done.push(U.id);inc=recordDay()}
+ const gain=10+right;S.xp+=gain;save();
+ $('eXp').textContent='+'+gain+' XP';$('eAcc').textContent=asked?Math.round(right/asked*100)+'%':'100%';$('eStreak').textContent=liveStreak()+' ថ្ងៃ';U=null;show('summary');if(inc)celT=setTimeout(()=>{if(!$('summary').classList.contains('hide')){$('streakCelebrationCount').textContent=S.streak+' ថ្ងៃ';$('streakCelebration').classList.remove('hide')}},1200)}
+function exitLesson(){if(confirm('តើអ្នកចង់ចាកចេញពីមេរៀននេះមែនទេ?')){recovery=false;recovered=false;rBack=null;U=null;show('home')}}
+function startRecovery(){beep('click');
+ const act=U&&!['practice','recovery'].includes(U.id)?ALL().find(u=>u.id===U.id):null,dn=ALL().filter(u=>S.done.includes(u.id));
+ const src=act||dn[dn.length-1]||cur().find(u=>u.steps.length);if(!src){toast('មិនទាន់មានមេរៀនសម្រាប់រំលឹកទេ');return}
+ const qs=shuf(buildSession(src).filter(s=>['mcq','tf','fill','bank'].includes(s.t)));if(!qs.length){toast('មិនមានសំណួររំលឹកទេ');return}
+ rBack={U,idx,right,asked,combo};recovery=true;recovered=false;
+ U={id:'recovery',steps:Array.from({length:10},(_,i)=>Object.assign({},qs[i%qs.length]))};idx=0;right=0;asked=0;combo=0;
+ $('heartsM').classList.add('hide');show('lesson');render()}
+function continueFeedback(){if(recovery&&recovered){const s=rBack;rBack=null;recovery=false;recovered=false;if(!s||!s.U){U=null;show('home');return}
+ ({U,idx,right,asked,combo}=s);$('sheet').classList.remove('show');render()}else next()}
+function resetAll(){if(confirm('លុបដំណើរការមេរៀន ហើយចាប់ផ្តើមថ្មី? Day streak នឹងត្រូវរក្សាទុក។')){const{streak,last,course,theme,profile,completedDays,reminderEnabled,reminderTime}=S;S=def();Object.assign(S,{streak,last,course,theme,profile,completedDays,reminderEnabled,reminderTime});save();renderReminder();show('home')}}
+function openVocab(){beep('click');$('vocabTabs').classList.toggle('hide',S.course!=='fr');showVocabSection('words');
+ $('vocabWords').innerHTML=cur().map(u=>{const it=u.steps.flatMap(s=>s.t==='terms'?s.items:(s.t==='lesson'&&(!s.noGen||s.vocab))?s.items.map(([f,k])=>({w:f,km:k})):[]);return it.length?`<section class="vocab-unit"><h4>${esc(u.ref)} · ${esc(u.title)}</h4>${it.map(termCard).join('')}</section>`:''}).join('')||'<p style="color:var(--mu)">មិនទាន់មានពាក្យក្នុងកម្រិតនេះ</p>';
+ $('vocabM').classList.remove('hide')}
+const CONJUGATION_URL='https://tantan885-sudo.github.io/lesson_-dito/conju.html';
+function showVocabSection(sec){const w=sec==='words';$('vocabTab').classList.toggle('on',w);$('conjTab').classList.toggle('on',!w);$('vocabWords').classList.toggle('hide',!w);$('vocabConj').classList.toggle('hide',w);
+ if(!w){const f=$('conjFrame');if(f.dataset.loaded!=='1'){f.src=CONJUGATION_URL;f.dataset.loaded='1'}}}
+/* ===== PROFILE ===== */
+function setAvatar(el,v){el.replaceChildren();if(typeof v==='string'&&v.startsWith('data:image/')){const i=document.createElement('img');i.src=v;i.alt='avatar';el.appendChild(i)}else el.textContent=v||'😊'}
+let avatarConfig={skin:'#f5c9a5',hair:'#34251f',hairStyle:'short',shirt:'#0ea5e9'};
+function renderAvatarEditor(){avatarConfig={...avatarConfig,...(S.profile.avatarConfig||{})};
+ ['Skin','Hair','HairStyle','Shirt'].forEach(k=>{const el=$('avatar'+k),key=k[0].toLowerCase()+k.slice(1);if(el&&[...el.options].some(o=>o.value===avatarConfig[key]))el.value=avatarConfig[key]});
+ if(!String(profileAvatar).startsWith('data:image/'))updateCustomAvatar()}
+function updateCustomAvatar(){
+ avatarConfig={skin:$('avatarSkin').value,hair:$('avatarHair').value,hairStyle:$('avatarHairStyle').value,shirt:$('avatarShirt').value};
+ const hair=avatarConfig.hair,skin=avatarConfig.skin,shirt=avatarConfig.shirt;
+ const hs=avatarConfig.hairStyle==='long'?`<path d="M39 66 Q34 22 80 22 Q126 22 121 66 L119 119 Q106 108 106 83 L54 83 Q53 107 41 119Z" fill="${hair}"/>`:avatarConfig.hairStyle==='curly'?`<path d="M39 65 Q35 27 80 25 Q125 27 121 65 L111 78 Q105 62 94 65 Q82 53 71 65 Q57 57 49 78Z" fill="${hair}"/><circle cx="48" cy="49" r="13" fill="${hair}"/><circle cx="66" cy="35" r="12" fill="${hair}"/><circle cx="86" cy="34" r="12" fill="${hair}"/><circle cx="105" cy="44" r="13" fill="${hair}"/>`:`<path d="M39 68 Q35 24 80 23 Q126 24 121 68 L109 79 Q104 60 94 64 Q80 53 67 64 Q54 59 49 79Z" fill="${hair}"/>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><circle cx="80" cy="80" r="79" fill="#e0f2fe"/><path d="M28 160 Q34 111 80 109 Q126 111 132 160Z" fill="${shirt}"/><path d="M68 96h24v26H68z" fill="${skin}"/>${hs}<ellipse cx="80" cy="69" rx="32" ry="39" fill="${skin}"/><path d="M48 64 Q45 26 80 24 Q117 25 112 64 Q102 49 93 48 Q75 44 58 57Z" fill="${hair}"/><ellipse cx="67" cy="71" rx="3" ry="4" fill="#263238"/><ellipse cx="93" cy="71" rx="3" ry="4" fill="#263238"/><path d="M71 88 Q80 96 89 88" fill="none" stroke="#8b4b43" stroke-width="3" stroke-linecap="round"/><path d="M51 76q-5-2-5 4 0 5 6 5m57-9q5-2 5 4 0 5-6 5" fill="${skin}"/></svg>`;
+ profileAvatar='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);setAvatar($('profileAvatarPreview'),profileAvatar)}
+function achievementData(){const l=S.done.length;return[
+ {icon:'🌱',title:'ចាប់ផ្តើមដំណើរ',detail:'បញ្ចប់មេរៀនដំបូង',earned:l>=1},
+ {icon:'📚',title:'អ្នកស្រឡាញ់ការរៀន',detail:'បញ្ចប់មេរៀន ៣',earned:l>=3},
+ {icon:'🎓',title:'អ្នករៀនពូកែ',detail:'បញ្ចប់មេរៀន ១០',earned:l>=10},
+ {icon:'⭐',title:'ប្រមូលផ្កាយ',detail:'ទទួលបាន ១០០ XP',earned:S.xp>=100},
+ {icon:'💫',title:'អ្នករៀនឆ្នើម',detail:'ទទួលបាន ៥០០ XP',earned:S.xp>=500},
+ {icon:'🏆',title:'ជើងឯកភាសា',detail:'ទទួលបាន ១,០០០ XP',earned:S.xp>=1000}]}
+function openProfile(){beep('click');profileAvatar=S.profile.avatar;$('profileNameInput').value=S.profile.name;setAvatar($('profileAvatarPreview'),profileAvatar);$('profilePhotoInput').value='';renderAvatarEditor();$('profileXp').textContent=S.xp;$('profileLessons').textContent=S.done.length;
+ $('achievementList').innerHTML=achievementData().map(a=>`<div class="achievement ${a.earned?'':'locked'}"><span class="achievement-icon">${a.earned?a.icon:'🔒'}</span><div><b>${a.title}</b><small>${a.detail}${a.earned?' · បានទទួល':' · មិនទាន់ដោះសោ'}</small></div></div>`).join('');$('profileM').classList.remove('hide')}
+function uploadAvatar(input){const f=input.files&&input.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('សូមជ្រើសរើសឯកសាររូបភាព');input.value='';return}
+ const url=URL.createObjectURL(f),img=new Image();
+ img.onload=()=>{try{const sc=Math.min(1,256/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*sc));c.height=Math.max(1,Math.round(img.naturalHeight*sc));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);profileAvatar=c.toDataURL('image/jpeg',.82);setAvatar($('profileAvatarPreview'),profileAvatar);toast('បានជ្រើសរើសរូបរួចរាល់ — ចុចរក្សាទុកដើម្បីបញ្ជាក់')}catch(e){toast('មិនអាចប្រើរូបនេះបានទេ')}finally{URL.revokeObjectURL(url);input.value=''}};
+ img.onerror=()=>{URL.revokeObjectURL(url);input.value='';toast('មិនអាចបើកឯកសាររូបនេះបានទេ')};img.src=url}
+function saveProfile(){const n=$('profileNameInput').value.trim();if(!n){toast('សូមបញ្ចូលឈ្មោះអ្នកប្រើជាមុន');return}S.profile={name:n.slice(0,24),avatar:profileAvatar,avatarConfig};save();stats();$('profileM').classList.add('hide');toast('បានរក្សាទុកប្រវត្តិរូបរបស់អ្នក')}
+$('vocabM').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s,+b.dataset.r||1)});
+function confetti(){const c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const P=Array.from({length:90},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,c:['#38bdf8','#22c55e','#f59e0b','#ec4899','#a855f7'][Math.random()*5|0],s:Math.random()*7+4,v:Math.random()*4+2,h:Math.random()*2-1}));
+ let f=0;(function a(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=p.h;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill()});if(++f<150)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
+function renderReminder(){const sup='Notification' in window,ok=sup&&Notification.permission==='granted';
+ $('reminderTime').value=/^([01]\d|2[0-3]):[0-5]\d$/.test(S.reminderTime)?S.reminderTime:'19:00';
+ $('reminderBtn').textContent=S.reminderEnabled?'បិទការរំលឹក':'បើកការរំលឹក';
+ $('reminderStatus').textContent=!sup?'កម្មវិធីរុករកនេះមិនគាំទ្រការជូនដំណឹងទេ។':S.reminderEnabled&&!ok?'សូមអនុញ្ញាតការជូនដំណឹងក្នុងការកំណត់កម្មវិធីរុករក។':S.reminderEnabled?'ការរំលឹកបានបើក។':'ការរំលឹកមិនទាន់បើក។'}
+function changeReminderTime(){const v=$('reminderTime').value;if(!v){renderReminder();return}S.reminderTime=v;save();checkReminder()}
+async function toggleReminder(){if(S.reminderEnabled){S.reminderEnabled=false;save();renderReminder();return}
+ if(!('Notification' in window)){renderReminder();return}
+ try{if(await Notification.requestPermission()!=='granted'){toast('សូមអនុញ្ញាតការជូនដំណឹងក្នុងកម្មវិធីរុករក');renderReminder();return}S.reminderEnabled=true;save();renderReminder();checkReminder()}catch(e){toast('មិនអាចបើកការជូនដំណឹងបានទេ')}}
+function checkReminder(){if(!S.reminderEnabled||!('Notification' in window)||Notification.permission!=='granted')return;
+ const n=new Date(),t=dk(n),tm=$('reminderTime').value;
+ if(!tm||`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`<tm)return;
+ if(S.last===t||S.completedDays.includes(t)||S.reminderSentDate===t)return;
+ try{const x=new Notification('⏰ ដល់ម៉ោងរៀនភាសាហើយ!',{body:'អ្នកមិនទាន់បញ្ចប់មេរៀនថ្ងៃនេះទេ។ មកបន្តរៀនទាំងអស់គ្នា!'});x.onclick=()=>{window.focus();x.close()};S.reminderSentDate=t;save()}catch(e){toast('មិនអាចបង្ហាញការជូនដំណឹងបានទេ')}}
+renderReminder();checkReminder();setInterval(checkReminder,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderReminder();checkReminder()}});window.addEventListener('focus',checkReminder);
+loadLessons().then(()=>show('home'));
+</script>
+</body>
+</html>
