@@ -112,7 +112,7 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
     <div class="banner" id="banner"></div>
     <div class="reminder"><label for="reminderTime">⏰ ម៉ោងរំលឹករៀន</label><input id="reminderTime" type="time" value="19:00" onchange="changeReminderTime()"><button class="pill" id="reminderBtn" type="button" onclick="toggleReminder()">បើកការរំលឹក</button><small id="reminderStatus" aria-live="polite"></small><small>ការរំលឹកដំណើរការពេលទំព័រនេះនៅបើក និងកម្មវិធីរុករកអនុញ្ញាតការជូនដំណឹង។</small></div>
     <div style="text-align:right"><a class="pill" href="https://t.me/MED230306" target="_blank" rel="noopener noreferrer">Support Team🤙🏼</a> <button class="pill" onclick="practice()">🎯 ហាត់ឡើងវិញ</button> <button class="pill" onclick="openVocab()">📖 បណ្ណាល័យពាក្យ</button> <button class="pill" onclick="resetAll()">↺ ចាប់ផ្តើមថ្មី</button></div>
-    <div id="goal" class="unit-progress"></div><div class="path" id="path"></div>
+    <div class="path" id="path"></div>
     <div class="continue-bar"><button onclick="continueLearning()">▶ បន្តរៀន<small id="continueLabel"></small></button></div>
   </section>
   <section id="lesson" class="hide">
@@ -272,17 +272,15 @@ function continueUnit(){const us=cur(),last=us.find(u=>u.id===S.lastUnit);
  return us.find((u,i)=>!S.done.includes(u.id)&&u.steps.length&&(i===0||S.done.includes(us[i-1].id)))||null}
 function continueLearning(){const u=continueUnit();if(u)start(u.id)}
 function objectiveMarkup(m){return m.objectives.length?`<ul style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mu)">${m.objectives.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:'<small style="display:block;margin-top:8px;color:var(--mu)">មិនទាន់មានគោលបំណងក្នុងឯកសារមេរៀននេះទេ។</small>'}
-function renderGoal(){const g=$('goal'),u=continueUnit()||cur()[0],m=u&&u.ch;
- g.innerHTML=m?`<h3 style="margin:0">${C().unit} ${esc(m.number)} – ${esc(m.title)}</h3>${m.km?`<div style="color:var(--mu);font-size:13px">${esc(m.km)}</div>`:''}${objectiveMarkup(m)}${m.source?`<small style="display:block;margin-top:8px;color:var(--mu)">📚 ${esc(m.source)}</small>`:''}`:'<h3 style="margin:0">មេរៀននឹងមកដល់ឆាប់ៗនេះ</h3>'}
 function renderPath(){
  $('courses').innerHTML=Object.entries(COURSES).map(([k,c])=>`<button class="tab ${k===S.course?'on':''}" onclick="setCourse('${k}')">${c.flag} ${c.name}</button>`).join('');
  $('tabs').innerHTML=C().levels.map(([k,n])=>`<button class="tab ${k===S.lv[S.course]?'on':''}" onclick="setLevel('${k}')">${S.course==='fr'?`Édito ${k}<br><small style="font-weight:400;font-size:10px">${esc(n)}</small>`:esc(n)}</button>`).join('');
- $('banner').innerHTML=C().banner;renderGoal();
+ $('banner').innerHTML=C().banner;
  const nx=continueUnit();$('continueLabel').textContent=nx?`${nx.ref} · ${nx.title}`:'បានបញ្ចប់មេរៀនដែលអាចរៀនបានទាំងអស់';
  const us=cur(),off=[0,40,65,40,0,-40,-65,-40];
  $('path').innerHTML=us.length?us.map((u,i)=>{const done=S.done.includes(u.id),open=(i===0||S.done.includes(us[i-1].id))&&u.steps.length;
   const b=done?`<button class="dot done" onclick="start('${esc(u.id)}')">✓</button>`:open?`<button class="dot cur" onclick="start('${esc(u.id)}')">${esc(u.icon)}</button>`:`<button class="dot lock" disabled>🔒</button>`;
-  const head=(!i||us[i-1].ch!==u.ch)?`<div class="unit-progress" style="align-self:stretch;margin:0"><b>${C().unit} ${esc(u.ch.number)} – ${esc(u.ch.title)}</b>${objectiveMarkup(u.ch)}${u.ch.source?`<div style="font-size:12px;color:var(--mu);margin-top:8px">📚 ${esc(u.ch.source)}</div>`:''}</div>`:'';
+  const head=(!i||us[i-1].ch!==u.ch)?`<div class="unit-progress" style="align-self:stretch;margin:0"><b>${C().unit} ${esc(u.ch.number)} – ${esc(u.ch.title)}</b>${u.ch.km?`<div style="color:var(--mu);font-size:13px">${esc(u.ch.km)}</div>`:''}${objectiveMarkup(u.ch)}${u.ch.source?`<div style="font-size:12px;color:var(--mu);margin-top:8px">📚 ${esc(u.ch.source)}</div>`:''}</div>`:'';
   return `${head}<div class="node" style="transform:translateX(${off[i%8]}px)"><span class="path-animal" style="--animal-x:${off[i%8]>0?'-135px':'100px'};animation-delay:-${i%4*.3}s" aria-hidden="true">${['🐰','🐱','🐶','🐵','🦊','🐻'][i%6]}</span>${b}<div class="lbl"><span class="ref">${esc(u.ref)}</span><h4>${esc(u.title)}</h4>${esc(u.sub)}</div></div>`}).join(''):'<p style="text-align:center;color:var(--mu)">មេរៀននឹងមកដល់ឆាប់ៗនេះ</p>'}
 /* ===== SESSION ===== */
 const PASSIVE=['read','terms','table','lesson','gram'];
