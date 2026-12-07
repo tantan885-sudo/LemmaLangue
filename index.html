@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="km">
 <head>
@@ -112,7 +113,7 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
     <div class="banner" id="banner"></div>
     <div class="reminder"><label for="reminderTime">⏰ ម៉ោងរំលឹករៀន</label><input id="reminderTime" type="time" value="19:00" onchange="changeReminderTime()"><button class="pill" id="reminderBtn" type="button" onclick="toggleReminder()">បើកការរំលឹក</button><small id="reminderStatus" aria-live="polite"></small><small>ការរំលឹកដំណើរការពេលទំព័រនេះនៅបើក និងកម្មវិធីរុករកអនុញ្ញាតការជូនដំណឹង។</small></div>
     <div style="text-align:right"><a class="pill" href="https://t.me/MED230306" target="_blank" rel="noopener noreferrer">Support Team🤙🏼</a> <button class="pill" onclick="practice()">🎯 ហាត់ឡើងវិញ</button> <button class="pill" onclick="openVocab()">📖 បណ្ណាល័យពាក្យ</button> <button class="pill" onclick="resetAll()">↺ ចាប់ផ្តើមថ្មី</button></div>
-    <div class="path" id="path"></div>
+    <div id="goal" class="unit-progress"></div><div class="path" id="path"></div>
     <div class="continue-bar"><button onclick="continueLearning()">▶ បន្តរៀន<small id="continueLabel"></small></button></div>
   </section>
   <section id="lesson" class="hide">
@@ -148,11 +149,9 @@ const LESSON_URLS={
  fr:{A1:[],A2:[],B1:[],B2:[]},
  en:{PRE:[],INT:[],ADV:[]}};
 const CHS={};
-const getCh=(c,lv,n,title,objectives,source,km)=>{const key=c+lv+n,ch=CHS[key]||(CHS[key]={number:n,title,objectives:[],source,km});
- if(Array.isArray(objectives))objectives.forEach(o=>{if(typeof o==='string'&&o.trim()&&!ch.objectives.includes(o.trim()))ch.objectives.push(o.trim())});
- if(!ch.source&&source)ch.source=source;if(!ch.km&&km)ch.km=km;return ch};
+const getCh=(c,lv,n,title,objectives,source,km)=>CHS[c+lv+n]||(CHS[c+lv+n]={number:n,title,objectives:objectives||[],source,km});
 const pid=(c,lv,id)=>c+':'+lv+':'+id;
-const conv=(c,lv,d)=>{const h=d.chapter,ch=getCh(c,lv,h.number,h.title,h.objectives||d.objectives,h.source,h.km);return d.lessons.map(l=>({id:pid(c,lv,l.id),ch,ref:COURSES[c].unit+' '+h.number,title:l.title,sub:l.sub||'',icon:l.icon||'📖',steps:l.steps||[]}))};
+const conv=(c,lv,d)=>{const h=d.chapter,ch=getCh(c,lv,h.number,h.title,h.objectives,h.source,h.km);return d.lessons.map(l=>({id:pid(c,lv,l.id),ch,ref:COURSES[c].unit+' '+h.number,title:l.title,sub:l.sub||'',icon:l.icon||'📖',steps:l.steps||[]}))};
 /* --- ទ្រង់ទ្រាយសៀវភៅ Édito (unit/sections) → steps --- */
 const KM_CAT={'Vivre':'រស់នៅ','La vie personnelle':'ជីវិតផ្ទាល់ខ្លួន','Le parcours scolaire et professionnel':'ដំណើរសិក្សា និងអាជីព','Les professions artistiques':'វិជ្ជាជីវៈសិល្បៈ','Les lieux culturels':'ទីកន្លែងវប្បធម៌','Sortir':'ចេញទៅលេង','Les activités en plein air':'សកម្មភាពខាងក្រៅ','Les activités à l’intérieur':'សកម្មភាពក្នុងផ្ទះ','Pratiquer une activité':'អនុវត្តសកម្មភាព'};
 const TB_ICON={document:'📖',grammar:'📌',vocabulary:'🔤',culture:'🏛️'};
@@ -207,15 +206,15 @@ function tbDictation(sec){const tr=sec.transcript||sec.dialogue;if(!tr)return[];
  const Sx=[].concat(...tr.map(l=>tbSent(l.text)));
  const bank=Sx.filter(x=>{const n=x.split(' ').length;return n>=3&&n<=8&&!/[«»"]/.test(x)}).slice(0,4).map(x=>{const w=x.split(' ');return{t:'bank',q:'រៀបប្រយោគតាមលំដាប់ត្រឹមត្រូវ',words:shuf(w),ans:w,tip:x}});
  return bank.concat(Sx.filter(x=>x.length<38&&x.split(' ').length>=2).slice(0,3).map(x=>({t:'type',say:x,ans:x,tip:x})))}
-function convertTextbook(c,lv,d){const un=d.unit,ch=getCh(c,lv,un.number,un.title,un.objectives||d.objectives,'Édito · '+(d.book||'Livre / Cahier'));
+function convertTextbook(c,lv,d){const un=d.unit,ch=getCh(c,lv,un.number,un.title,un.objectives,'Édito · '+(d.book||'Livre / Cahier')),isC=d.book&&/cahier/i.test(d.book),bk=isC?'cahier_':'';
  return d.sections.map(sec=>{const g=tbGram(sec),steps=[].concat(tbLessons(sec),g.G,g.Q,tbQuiz(sec),tbDictation(sec));
   if(!steps.length)steps.push(tbLesson(sec.title,'',[[sec.title,'']]));
-  return{id:pid(c,lv,'u'+un.number+'_'+sec.id),ch,ref:'Unité '+un.number+' · '+(sec.type==='grammar'?'Grammaire':sec.type==='vocabulary'?'Vocabulaire':sec.id),title:sec.title,sub:'ទំព័រ '+sec.page,icon:TB_ICON[sec.type]||'📖',steps}})}
+  return{id:pid(c,lv,'u'+un.number+'_'+bk+sec.id),ch,ref:'Unité '+un.number+' · '+(sec.type==='grammar'?'Grammaire':sec.type==='vocabulary'?'Vocabulaire':sec.id),title:sec.title,sub:(isC?'Cahier · ':'')+'ទំព័រ '+sec.page,icon:TB_ICON[sec.type]||'📖',steps}})}
 function normalize(c,lv,d){
  if(d&&Array.isArray(d.sections)&&d.unit)return convertTextbook(c,lv,d);
  if(d&&d.chapter&&Array.isArray(d.lessons))return conv(c,lv,d);
  const a=Array.isArray(d)?d:Array.isArray(d&&d.lessons)?d.lessons:[d];
- return a.filter(u=>u&&Array.isArray(u.steps)).map(u=>({id:pid(c,lv,u.id),ch:getCh(c,lv,u.unitNumber||0,u.unitTitle||u.title,u.objectives,u.source),ref:u.ref||'',title:u.title,sub:u.sub||'',icon:u.icon||'📖',steps:u.steps}))}
+ return a.filter(u=>u&&Array.isArray(u.steps)).map(u=>({id:pid(c,lv,u.id),ch:getCh(c,lv,u.unitNumber||0,u.unitTitle||u.title,[],u.source),ref:u.ref||'',title:u.title,sub:u.sub||'',icon:u.icon||'📖',steps:u.steps}))}
 function addUnits(c,lv,us){us.forEach(u=>{const A=L[c][lv],ex=A.find(x=>x.id===u.id);
  if(!ex)A.push(u);else{const seen=new Set(ex.steps.map(x=>JSON.stringify(x)));u.steps.forEach(x=>{const k=JSON.stringify(x);if(!seen.has(k)){ex.steps.push(x);seen.add(k)}})}})}
 const getJson=async(u,b)=>{try{const r=await fetch(/^https?:/.test(u)?u:b+u,{cache:'no-cache'});if(!r.ok)throw 0;return await r.json()}catch(e){return null}};
@@ -271,16 +270,17 @@ function continueUnit(){const us=cur(),last=us.find(u=>u.id===S.lastUnit);
  if(last&&!S.done.includes(last.id)&&last.steps.length)return last;
  return us.find((u,i)=>!S.done.includes(u.id)&&u.steps.length&&(i===0||S.done.includes(us[i-1].id)))||null}
 function continueLearning(){const u=continueUnit();if(u)start(u.id)}
-function objectiveMarkup(m){return m.objectives.length?`<ul style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mu)">${m.objectives.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:'<small style="display:block;margin-top:8px;color:var(--mu)">មិនទាន់មានគោលបំណងក្នុងឯកសារមេរៀននេះទេ។</small>'}
+function renderGoal(){const g=$('goal'),u=continueUnit()||cur()[0],m=u&&u.ch;
+ g.innerHTML=m?`<h3 style="margin:0">${C().unit} ${esc(m.number)} – ${esc(m.title)}</h3>${m.km?`<div style="color:var(--mu);font-size:13px">${esc(m.km)}</div>`:''}<ul style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mu)">${(m.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul>${m.source?`<small style="display:block;margin-top:8px;color:var(--mu)">📚 ${esc(m.source)}</small>`:''}`:'<h3 style="margin:0">មេរៀននឹងមកដល់ឆាប់ៗនេះ</h3>'}
 function renderPath(){
  $('courses').innerHTML=Object.entries(COURSES).map(([k,c])=>`<button class="tab ${k===S.course?'on':''}" onclick="setCourse('${k}')">${c.flag} ${c.name}</button>`).join('');
  $('tabs').innerHTML=C().levels.map(([k,n])=>`<button class="tab ${k===S.lv[S.course]?'on':''}" onclick="setLevel('${k}')">${S.course==='fr'?`Édito ${k}<br><small style="font-weight:400;font-size:10px">${esc(n)}</small>`:esc(n)}</button>`).join('');
- $('banner').innerHTML=C().banner;
+ $('banner').innerHTML=C().banner;renderGoal();
  const nx=continueUnit();$('continueLabel').textContent=nx?`${nx.ref} · ${nx.title}`:'បានបញ្ចប់មេរៀនដែលអាចរៀនបានទាំងអស់';
  const us=cur(),off=[0,40,65,40,0,-40,-65,-40];
  $('path').innerHTML=us.length?us.map((u,i)=>{const done=S.done.includes(u.id),open=(i===0||S.done.includes(us[i-1].id))&&u.steps.length;
   const b=done?`<button class="dot done" onclick="start('${esc(u.id)}')">✓</button>`:open?`<button class="dot cur" onclick="start('${esc(u.id)}')">${esc(u.icon)}</button>`:`<button class="dot lock" disabled>🔒</button>`;
-  const head=(!i||us[i-1].ch!==u.ch)?`<div class="unit-progress" style="align-self:stretch;margin:0"><b>${C().unit} ${esc(u.ch.number)} – ${esc(u.ch.title)}</b>${u.ch.km?`<div style="color:var(--mu);font-size:13px">${esc(u.ch.km)}</div>`:''}${objectiveMarkup(u.ch)}${u.ch.source?`<div style="font-size:12px;color:var(--mu);margin-top:8px">📚 ${esc(u.ch.source)}</div>`:''}</div>`:'';
+  const head=(!i||us[i-1].ch!==u.ch)?`<div class="unit-progress" style="align-self:stretch;margin:0"><b>${C().unit} ${esc(u.ch.number)} – ${esc(u.ch.title)}</b>${u.ch.source?`<div style="font-size:12px;color:var(--mu)">📚 ${esc(u.ch.source)}</div>`:''}</div>`:'';
   return `${head}<div class="node" style="transform:translateX(${off[i%8]}px)"><span class="path-animal" style="--animal-x:${off[i%8]>0?'-135px':'100px'};animation-delay:-${i%4*.3}s" aria-hidden="true">${['🐰','🐱','🐶','🐵','🦊','🐻'][i%6]}</span>${b}<div class="lbl"><span class="ref">${esc(u.ref)}</span><h4>${esc(u.title)}</h4>${esc(u.sub)}</div></div>`}).join(''):'<p style="text-align:center;color:var(--mu)">មេរៀននឹងមកដល់ឆាប់ៗនេះ</p>'}
 /* ===== SESSION ===== */
 const PASSIVE=['read','terms','table','lesson','gram'];
@@ -457,3 +457,4 @@ loadLessons().then(()=>show('home'));
 </script>
 </body>
 </html>
+```
