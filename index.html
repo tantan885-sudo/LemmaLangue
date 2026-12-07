@@ -270,7 +270,7 @@ function continueUnit(){const us=cur(),last=us.find(u=>u.id===S.lastUnit);
  if(last&&!S.done.includes(last.id)&&last.steps.length)return last;
  return us.find((u,i)=>!S.done.includes(u.id)&&u.steps.length&&(i===0||S.done.includes(us[i-1].id)))||null}
 function continueLearning(){const u=continueUnit();if(u)start(u.id)}
-function renderGoal(){const g=$('goal'),u=continueUnit()||cur()[0],m=u&&u.ch;
+function renderGoal(){const g=$('goal');if(cur().length){g.classList.add('hide');g.innerHTML='';return}g.classList.remove('hide');const u=continueUnit()||cur()[0],m=u&&u.ch;
  g.innerHTML=m?`<h3 style="margin:0">${C().unit} ${esc(m.number)} – ${esc(m.title)}</h3>${m.km?`<div style="color:var(--mu);font-size:13px">${esc(m.km)}</div>`:''}<ul style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mu)">${(m.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul>${m.source?`<small style="display:block;margin-top:8px;color:var(--mu)">📚 ${esc(m.source)}</small>`:''}`:'<h3 style="margin:0">មេរៀននឹងមកដល់ឆាប់ៗនេះ</h3>'}
 function renderPath(){
  $('courses').innerHTML=Object.entries(COURSES).map(([k,c])=>`<button class="tab ${k===S.course?'on':''}" onclick="setCourse('${k}')">${c.flag} ${c.name}</button>`).join('');
