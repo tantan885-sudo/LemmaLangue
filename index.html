@@ -149,7 +149,7 @@ const LESSON_URLS={
  fr:{A1:[],A2:[],B1:[],B2:[]},
  en:{PRE:[],INT:[],ADV:[]}};
 const CHS={};
-const getCh=(c,lv,n,title,objectives,source,km)=>CHS[c+lv+n]||(CHS[c+lv+n]={number:n,title,objectives:objectives||[],source,km});
+const getCh=(c,lv,n,title,objectives,source,km)=>{const k=c+lv+n,ex=CHS[k];if(ex){if((!ex.objectives||!ex.objectives.length)&&objectives&&objectives.length)ex.objectives=objectives;if(!ex.km&&km)ex.km=km;return ex}return CHS[k]={number:n,title,objectives:objectives||[],source,km}};
 const pid=(c,lv,id)=>c+':'+lv+':'+id;
 const conv=(c,lv,d)=>{const h=d.chapter,ch=getCh(c,lv,h.number,h.title,h.objectives,h.source,h.km);return d.lessons.map(l=>({id:pid(c,lv,l.id),ch,ref:COURSES[c].unit+' '+h.number,title:l.title,sub:l.sub||'',icon:l.icon||'📖',steps:l.steps||[]}))};
 /* --- ទ្រង់ទ្រាយសៀវភៅ Édito (unit/sections) → steps --- */
@@ -280,7 +280,7 @@ function renderPath(){
  const us=cur(),off=[0,40,65,40,0,-40,-65,-40];
  $('path').innerHTML=us.length?us.map((u,i)=>{const done=S.done.includes(u.id),open=(i===0||S.done.includes(us[i-1].id))&&u.steps.length;
   const b=done?`<button class="dot done" onclick="start('${esc(u.id)}')">✓</button>`:open?`<button class="dot cur" onclick="start('${esc(u.id)}')">${esc(u.icon)}</button>`:`<button class="dot lock" disabled>🔒</button>`;
-  const head=(!i||us[i-1].ch!==u.ch)?`<div class="unit-progress" style="align-self:stretch;margin:0"><b>${C().unit} ${esc(u.ch.number)} – ${esc(u.ch.title)}</b>${u.ch.source?`<div style="font-size:12px;color:var(--mu)">📚 ${esc(u.ch.source)}</div>`:''}</div>`:'';
+  const head=(!i||us[i-1].ch!==u.ch)?`<div class="unit-progress" style="align-self:stretch;margin:0"><h3 style="margin:0">${C().unit} ${esc(u.ch.number)} – ${esc(u.ch.title)}</h3>${u.ch.km?`<div style="color:var(--mu);font-size:13px">${esc(u.ch.km)}</div>`:''}${(u.ch.objectives&&u.ch.objectives.length)?`<ul style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mu)">${u.ch.objectives.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}${u.ch.source?`<small style="display:block;margin-top:8px;color:var(--mu)">📚 ${esc(u.ch.source)}</small>`:''}</div>`:'';
   return `${head}<div class="node" style="transform:translateX(${off[i%8]}px)"><span class="path-animal" style="--animal-x:${off[i%8]>0?'-135px':'100px'};animation-delay:-${i%4*.3}s" aria-hidden="true">${['🐰','🐱','🐶','🐵','🦊','🐻'][i%6]}</span>${b}<div class="lbl"><span class="ref">${esc(u.ref)}</span><h4>${esc(u.title)}</h4>${esc(u.sub)}</div></div>`}).join(''):'<p style="text-align:center;color:var(--mu)">មេរៀននឹងមកដល់ឆាប់ៗនេះ</p>'}
 /* ===== SESSION ===== */
 const PASSIVE=['read','terms','table','lesson','gram'];
