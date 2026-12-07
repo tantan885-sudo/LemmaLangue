@@ -1,0 +1,595 @@
+{
+  "book": "Cahier d’activités",
+  "unit": {
+    "number": 2,
+    "title": "Je me souviens",
+    "objectives": [
+      
+    ]
+  },
+  "sections": [
+    {
+      "id": "grammar_1",
+      "type": "grammar",
+      "title": "L’imparfait",
+      "page": "15",
+      "fonctionnement": {
+        "emploi": "ប្រើ l’imparfait ដើម្បីរៀបរាប់ទម្លាប់ ឬស្ថានភាពក្នុងអតីតកាល។ ឧទាហរណ៍៖ Quand j’étais petit, j’allais à l’école à pied។",
+        "formation": "យកកិរិយាស័ព្ទជាមួយ nous ក្នុង présent ដកចុង -ons ចេញ រួចបន្ថែម៖ -ais, -ais, -ait, -ions, -iez, -aient។ មានតែ être ទេ ដែលមានឬសខុសគេ (ét-)។",
+        "conjugation_table": {
+          "parler": ["parlais", "parlais", "parlait", "parlions", "parliez", "parlaient"],
+          "finir": ["finissais", "finissais", "finissait", "finissions", "finissiez", "finissaient"],
+          "faire": ["faisais", "faisais", "faisait", "faisions", "faisiez", "faisaient"],
+          "être": ["étais", "étais", "était", "étions", "étiez", "étaient"]
+        },
+        "rule": "ចំណាំអក្ខរាវិរុទ្ធ៖ manger → je mangeais · commencer → je commençais · étudier → nous étudiions · voir → vous voyiez",
+        "examples": [
+          "Je mangeais à la cantine.",
+          "Il commençait à pleuvoir.",
+          "Nous étudiions ensemble.",
+          "Vous voyiez souvent vos cousins."
+        ]
+      },
+      "transcript": [
+        { "speaker": "ខ្ញុំចូលចិត្តមើលរូបថតគ្រួសារ។ (présent)", "text": "J’aime regarder les photos de famille." },
+        { "speaker": "ពេលខ្ញុំនៅតូច ខ្ញុំដើរទៅសាលា។ (imparfait)", "text": "Quand j’étais petit, j’allais à l’école à pied." },
+        { "speaker": "នៅផ្ទះយាយ ក្លិនក្រអូបជានិច្ច។ (présent)", "text": "Chez ma grand-mère, ça sent toujours très bon." },
+        { "speaker": "ជាមួយឪពុកម្តាយ យើងធ្លាប់ធ្វើដំណើរច្រើន។ (imparfait)", "text": "Avec mes parents, nous voyagions beaucoup." },
+        { "speaker": "ខ្ញុំមានការចងចាំល្អៗច្រើនអំពីវិស្សមកាលចុងក្រោយ។ (présent)", "text": "J’ai beaucoup de bons souvenirs de mes dernières vacances." },
+        { "speaker": "សម័យនោះ អ្នកចង់រស់នៅទីក្រុង។ (imparfait)", "text": "À cette époque-là, vous vouliez habiter en ville." }
+      ],
+      "exercises": [
+        {
+          "items": [
+            { "text": "« J’aime regarder les photos de famille. » est à l’imparfait.", "answer": false },
+            { "text": "« Quand j’étais petit, j’allais à l’école à pied. » est à l’imparfait.", "answer": true },
+            { "text": "« Chez ma grand-mère, ça sent toujours très bon. » est à l’imparfait.", "answer": false },
+            { "text": "« Avec mes parents, nous voyagions beaucoup. » est à l’imparfait.", "answer": true },
+            { "text": "« J’ai beaucoup de bons souvenirs de mes dernières vacances. » est à l’imparfait.", "answer": false },
+            { "text": "« À cette époque-là, vous vouliez habiter en ville. » est à l’imparfait.", "answer": true }
+          ]
+        },
+        {
+          "choices": ["ions", "ais", "ait", "aient", "iez", "eait"],
+          "items": [
+            { "text": "Je me rappelle, nous étudi___ ensemble.", "answer": "ions" },
+            { "text": "Chaque semaine, j’écriv___ une lettre à ma meilleure amie.", "answer": "ais" },
+            { "text": "On chang___ souvent de professeur.", "answer": "eait" },
+            { "text": "Dans ma famille, on chant___ beaucoup.", "answer": "ait" },
+            { "text": "À cette époque, vous espér___ devenir célèbres.", "answer": "iez" },
+            { "text": "Tu voy___ souvent tes cousins ?", "answer": "ais" }
+          ]
+        },
+        { "question": "L’hiver, on ___ (partir) à la neige.", "options": { "a": "partait", "b": "partais", "c": "partira", "d": "est parti" }, "answer": "a" },
+        { "question": "Mon frère et moi, nous ___ (faire) du ski.", "options": { "a": "faisions", "b": "faisons", "c": "faisiez", "d": "ferons" }, "answer": "a" },
+        { "question": "Ma sœur ___ (préférer) le snowboard.", "options": { "a": "préférait", "b": "préférais", "c": "préférera", "d": "préférions" }, "answer": "a" },
+        { "question": "L’été, nous ___ (aller) toujours chez ma tante et mon oncle.", "options": { "a": "allions", "b": "allons", "c": "alliez", "d": "irions" }, "answer": "a" },
+        { "question": "À cette époque, ils ___ (habiter) dans le sud de la France.", "options": { "a": "habitaient", "b": "habitait", "c": "habitent", "d": "habiteront" }, "answer": "a" },
+        { "question": "J’___ (adorer) leur maison et leur jardin.", "options": { "a": "adorais", "b": "adorait", "c": "adorions", "d": "adorerai" }, "answer": "a" },
+        {
+          "items": [
+            { "text": "ប្តូរទៅ imparfait៖ Anne oublie toujours tout.", "answer": "Anne oubliait toujours tout." },
+            { "text": "ប្តូរទៅ imparfait៖ Étienne et Alex se déplacent souvent.", "answer": "Étienne et Alex se déplaçaient souvent." },
+            { "text": "ប្តូរទៅ imparfait៖ Tu as beaucoup de photos de vacances.", "answer": "Tu avais beaucoup de photos de vacances." },
+            { "text": "ប្តូរទៅ imparfait៖ Nous sommes souvent en retard.", "answer": "Nous étions souvent en retard." },
+            { "text": "ប្តូរទៅ imparfait៖ Vous faites beaucoup de choses ensemble.", "answer": "Vous faisiez beaucoup de choses ensemble." },
+            { "text": "ប្តូរទៅ imparfait៖ J’adore écouter le chant des oiseaux.", "answer": "J’adorais écouter le chant des oiseaux." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulary_1",
+      "type": "vocabulary",
+      "title": "Le souvenir",
+      "page": "16",
+      "word_lists": {
+        "Les souvenirs": [
+          "un souvenir (ការចងចាំ)",
+          "un souvenir heureux (ការចងចាំរីករាយ)",
+          "un mauvais souvenir (ការចងចាំអាក្រក់)",
+          "un souvenir inoubliable (ការចងចាំមិនអាចបំភ្លេចបាន)",
+          "se rappeler (នឹករលឹក)",
+          "oublier (ភ្លេច)",
+          "raconter (និទាន)",
+          "regarder un album photo (មើលអាល់ប៊ុមរូបថត)",
+          "replonger dans son enfance (ត្រឡប់ទៅកុមារភាពវិញ)"
+        ],
+        "Les cinq sens": [
+          "la vue (ទិដ្ឋភាព)",
+          "un bruit (សំឡេង)",
+          "le chant des oiseaux (សំឡេងសត្វស្លាបច្រៀង)",
+          "une odeur (ក្លិន)",
+          "sentir bon / sentir mauvais (ក្លិនល្អ / ក្លិនអាក្រក់)",
+          "goûter (ភ្លក់)",
+          "une saveur (រសជាតិ)",
+          "tenir la main (កាន់ដៃ)"
+        ],
+        "Les périodes de la vie": [
+          "l’enfance (កុមារភាព)",
+          "l’adolescence (វ័យជំទង់)",
+          "la jeunesse (យុវវ័យ)",
+          "l’école (សាលារៀន)",
+          "la famille (គ្រួសារ)",
+          "les vacances (វិស្សមកាល)"
+        ]
+      },
+      "transcript": [
+        { "speaker": "ពេលខ្ញុំអាយុ ១៦ ឆ្នាំ ខ្ញុំចេញលេងជាមួយមិត្តភក្តិច្រើនណាស់!", "text": "Quand j’avais 16 ans, je sortais beaucoup avec mes amis !" },
+        { "speaker": "ពេលខ្ញុំនៅតូច ខ្ញុំចូលចិត្តស្តាប់សំឡេងសត្វស្លាបច្រៀង។", "text": "Quand j’étais petite, j’aimais écouter le chant des oiseaux." },
+        { "speaker": "ក្នុងថ្នាក់ខ្ញុំ មិនសូវមានក្មេងប្រុសច្រើនទេ។", "text": "Dans ma classe, il n’y avait pas beaucoup de garçons." },
+        { "speaker": "ថ្ងៃណូអែល យើងតែងជួបជុំគ្នានៅផ្ទះជីដូនជីតា សប្បាយណាស់!", "text": "À Noël, on se retrouvait toujours chez mes grands-parents, c’était sympa !" },
+        { "speaker": "ពេលកូនៗខ្ញុំនៅតូច យើងតែងទៅឆ្នេរសមុទ្រនៅខែកក្កដា។", "text": "Quand mes enfants étaient petits, on partait toujours à la mer au mois de juillet." },
+        { "speaker": "មើលរូបនេះ សង្សារ យើងធ្លាប់ស្អាត ក្មេង និងមានស្នេហា!", "text": "Regarde cette photo, chéri, on était beaux, jeunes, amoureux !" }
+      ],
+      "exercises": [
+        { "question": "Le chant des oiseaux, c’est un ___ agréable.", "options": { "a": "bruit", "b": "goût" }, "answer": "a" },
+        { "question": "J’aime ___ l’odeur du pain frais.", "options": { "a": "sentir", "b": "voir" }, "answer": "a" },
+        { "question": "Elle regarde l’album photo pour ___.", "options": { "a": "replonger dans son enfance", "b": "oublier son enfance" }, "answer": "a" },
+        { "question": "On ne veut pas se rappeler un ___.", "options": { "a": "mauvais souvenir", "b": "souvenir heureux" }, "answer": "a" },
+        { "question": "Avant, on avait une grande maison avec une jolie ___ sur la mer.", "options": { "a": "vue", "b": "saveur" }, "answer": "a" },
+        { "question": "J’ai adoré ma fête d’anniversaire, c’est un souvenir ___.", "options": { "a": "inoubliable", "b": "difficile" }, "answer": "a" },
+        { "question": "J’aime ce parfum, ça sent ___.", "options": { "a": "bon", "b": "mauvais" }, "answer": "a" },
+        {
+          "choices": ["raconte", "souvenirs heureux", "sentir", "goûter", "saveurs", "regarde"],
+          "items": [
+            { "text": "Quand elle regarde les vieilles photos, ma mère me ___ toujours plein de souvenirs.", "answer": "raconte" },
+            { "text": "Ma mère me raconte toujours plein de ___ .", "answer": "souvenirs heureux" },
+            { "text": "Elle aimait ___ les bonnes odeurs de la cuisine.", "answer": "sentir" },
+            { "text": "Elle aimait ___ les plats qu’elles cuisinaient ensemble.", "answer": "goûter" },
+            { "text": "Elle se souvient de toutes ces ___ , comme si c’était hier.", "answer": "saveurs" }
+          ]
+        },
+        {
+          "left": {
+            "a": "Quand j’avais 16 ans, je sortais beaucoup avec mes amis !",
+            "b": "Quand j’étais petite, j’aimais écouter le chant des oiseaux.",
+            "c": "Dans ma classe, il n’y avait pas beaucoup de garçons.",
+            "d": "À Noël, on se retrouvait toujours chez mes grands-parents.",
+            "e": "Quand mes enfants étaient petits, on partait à la mer en juillet.",
+            "f": "Regarde cette photo, chéri, on était beaux, jeunes, amoureux !"
+          },
+          "right": {
+            "r1": "souvenir d’adolescence",
+            "r2": "souvenir d’enfance",
+            "r3": "souvenir d’école",
+            "r4": "souvenir de famille",
+            "r5": "souvenir de vacances",
+            "r6": "souvenir de jeunesse"
+          },
+          "answer": { "a": "r1", "b": "r2", "c": "r3", "d": "r4", "e": "r5", "f": "r6" }
+        }
+      ]
+    },
+    {
+      "id": "grammar_2",
+      "type": "grammar",
+      "title": "Les pronoms y et en",
+      "page": "17",
+      "fonctionnement": {
+        "emploi": {
+          "y": {
+            "rule": "y ជំនួស à / dans / sur + កន្លែង (ទៅ ឬ នៅទីនោះ)",
+            "examples": ["Tu vas à la mer ? Oui, j’y vais.", "Tes parents habitent à Cannes ? Oui, ils y habitent."]
+          },
+          "en": {
+            "rule": "en ជំនួស de + កន្លែង (មកពីទីនោះ) ឬ de + នាម",
+            "examples": ["Tu reviens de Lyon ? Oui, j’en reviens.", "Vous avez des photos ? Oui, j’en ai beaucoup."]
+          }
+        },
+        "rule": "y / en ដាក់មុខកិរិយាស័ព្ទ (j’y vais)។ ក្នុង passé composé ដាក់មុខ auxiliaire (j’en suis revenu)។ ទម្រង់អវិជ្ជមាន៖ ne + y / en + verbe + pas (je n’y suis pas allé)។",
+        "examples": [
+          "Vous allez souvent à la mer ? Oui, nous y allons souvent.",
+          "Léon est revenu du Canada ? Oui, il en est revenu.",
+          "Ta sœur est sur le port ? Non, elle n’y est pas.",
+          "Tes amis sont rentrés du Sénégal ? Non, ils n’en sont pas rentrés."
+        ]
+      },
+      "transcript": [
+        { "speaker": "→ Oui, nous y allons souvent.", "text": "Vous allez souvent à la mer ?" },
+        { "speaker": "→ Oui, il en est revenu.", "text": "Léon est revenu du Canada ?" },
+        { "speaker": "→ Non, elle n’y est pas.", "text": "Ta sœur est sur le port ?" },
+        { "speaker": "→ Oui, il en est parti.", "text": "Ton père est parti de l’aéroport ?" },
+        { "speaker": "→ Non, je n’y suis pas allé(e).", "text": "Tu es allée sur la côte ?" },
+        { "speaker": "→ Non, ils n’en sont pas rentrés.", "text": "Tes amis sont rentrés du Sénégal ?" },
+        { "speaker": "→ Oui, elles y sont toujours.", "text": "Elles sont toujours à l’étranger ?" }
+      ],
+      "exercises": [
+        {
+          "choices": ["y", "en"],
+          "items": [
+            { "text": "– Tu reviens sur la même île l’été prochain ? – Oui, j’___ reviens.", "answer": "y" },
+            { "text": "– Tu descends du sommet ? – Oui, j’___ descends.", "answer": "en" },
+            { "text": "– Vous êtes partis quand de chez vous ? – On ___ est partis il y a deux heures.", "answer": "en" },
+            { "text": "– Tes parents habitent à Cannes ? – Oui, ils ___ habitent depuis l’année dernière.", "answer": "y" },
+            { "text": "– Les enfants sont rentrés de leur balade ? – Oui, ils ___ sont rentrés.", "answer": "en" },
+            { "text": "– Tu aimes le climat dans ce pays ? – Oui, il ___ fait toujours beau.", "answer": "y" },
+            { "text": "Ma sœur va tous les ans en Croatie. Elle ___ retourne encore cette année.", "answer": "y" },
+            { "text": "Adrien va bientôt rentrer de Montpellier, il ___ est parti à 15 heures.", "answer": "en" },
+            { "text": "Cathy a visité une ferme. Elle ___ a acheté du fromage.", "answer": "y" },
+            { "text": "Je pars de Nice. J’___ pars très contente, c’était génial !", "answer": "en" },
+            { "text": "On revient de notre chalet. C’était difficile d’___ repartir !", "answer": "en" },
+            { "text": "Laure adore aller dans ce pays. Elle veut s’___ installer.", "answer": "y" }
+          ]
+        },
+        {
+          "choices": ["y", "en"],
+          "items": [
+            { "text": "Carte postale : J’___ suis avec mes amis.", "answer": "y" },
+            { "text": "Carte postale : Nous ___ avons fait du vélo, c’était super !", "answer": "y" },
+            { "text": "Carte postale : Nous ___ sommes revenus fatigués, mais heureux.", "answer": "en" },
+            { "text": "Carte postale : On ___ a passé un très bon moment chez mes amis.", "answer": "y" },
+            { "text": "Carte postale : Nous ___ sommes partis à minuit !", "answer": "en" },
+            { "text": "Carte postale : Demain, on retourne à Paris. Je dois ___ être lundi.", "answer": "y" }
+          ]
+        },
+        {
+          "items": [
+            { "text": "Vous allez souvent à la mer ? → Oui,", "answer": "Oui, nous y allons souvent." },
+            { "text": "Léon est revenu du Canada ? → Oui,", "answer": "Oui, il en est revenu." },
+            { "text": "Ta sœur est sur le port ? → Non,", "answer": "Non, elle n’y est pas." },
+            { "text": "Ton père est parti de l’aéroport ? → Oui,", "answer": "Oui, il en est parti." },
+            { "text": "Tes amis sont rentrés du Sénégal ? → Non,", "answer": "Non, ils n’en sont pas rentrés." },
+            { "text": "Elles sont toujours à l’étranger ? → Oui,", "answer": "Oui, elles y sont toujours." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulary_2",
+      "type": "vocabulary",
+      "title": "Les paysages et la météo",
+      "page": "18",
+      "word_lists": {
+        "La mer": [
+          "une île (កោះ)",
+          "un port (កំពង់ផែ)",
+          "une mouette (សត្វស្លាបសមុទ្រ)",
+          "une côte (មាត់សមុទ្រ)",
+          "une dune (ភ្នំខ្សាច់)",
+          "le sable (ខ្សាច់)",
+          "une barrière de corail (ថ្មប៉ប្រះទឹក)",
+          "la marée haute (ជំនោរឡើង)",
+          "la marée basse (ជំនោរចុះ)"
+        ],
+        "La montagne": [
+          "un sommet (កំពូលភ្នំ)",
+          "un chalet (ផ្ទះឈើលើភ្នំ)",
+          "un lac (បឹង)"
+        ],
+        "La campagne": [
+          "une ferme (កសិដ្ឋាន)",
+          "une prairie (វាលស្មៅ)",
+          "un champ (វាលស្រែ ចម្ការ)",
+          "un agriculteur (កសិករ)"
+        ],
+        "La météo": [
+          "le soleil (ព្រះអាទិត្យ)",
+          "le vent (ខ្យល់)",
+          "la pluie (ភ្លៀង)",
+          "un orage (ព្យុះផ្គររន្ទះ)",
+          "la canicule (កំដៅខ្លាំងខ្លាំង)",
+          "un temps sec (អាកាសធាតុស្ងួត)",
+          "un temps humide (អាកាសធាតុសើម)",
+          "le ciel gris (មេឃប្រផេះ)",
+          "le climat (អាកាសធាតុ)",
+          "la température (សីតុណ្ហភាព)"
+        ]
+      },
+      "transcript": [
+        { "speaker": "កំដៅខ្លាំង (la canicule)", "text": "Oh là là, quelle chaleur ! Oui, la température est très élevée. Il fait 40 degrés !" },
+        { "speaker": "ជំនោរចុះ (la marée basse)", "text": "Regarde maman, la mer est très loin ! Oui, mon chéri, dans quelques heures elle va être de nouveau tout près." },
+        { "speaker": "អាកាសធាតុស្ងួត (un temps sec)", "text": "Il n’y a pas beaucoup de pluie en ce moment. Oui, tu as raison, il ne fait pas très humide en ce moment." },
+        { "speaker": "នៅឆ្នេរ ស្រួលណាស់", "text": "J’adore marcher pieds nus dans le sable et me reposer au soleil. Allez, tu viens te baigner ? L’eau est très bonne !" },
+        { "speaker": "មេឃប្រផេះ (le ciel gris)", "text": "Il fait quel temps chez toi ? Il ne fait pas très beau. Il n’y a pas de soleil, le ciel est gris… ils annoncent de la pluie pour cet après-midi." },
+        { "speaker": "អាកាសធាតុខុសគ្នា (un climat différent)", "text": "Dans mon pays, nous avons seulement deux saisons : une saison de pluie et une saison très chaude. Dans mon pays, c’est différent. Nous avons quatre saisons : le printemps, l’été, l’automne et l’hiver." }
+      ],
+      "exercises": [
+        {
+          "choices": ["la mer", "la montagne", "la campagne"],
+          "items": [
+            { "text": "une île → ?", "answer": "la mer" },
+            { "text": "une mouette → ?", "answer": "la mer" },
+            { "text": "un port → ?", "answer": "la mer" },
+            { "text": "un chalet → ?", "answer": "la montagne" },
+            { "text": "un sommet → ?", "answer": "la montagne" },
+            { "text": "une ferme → ?", "answer": "la campagne" },
+            { "text": "une prairie → ?", "answer": "la campagne" }
+          ]
+        },
+        {
+          "items": [
+            { "text": "Quand la mer avance sur la plage, c’est la marée haute.", "answer": true },
+            { "text": "Quand il fait froid, on parle de chaleur.", "answer": false },
+            { "text": "Un agriculteur habite et travaille dans une ferme.", "answer": true },
+            { "text": "Le sommet est le point le plus haut d’une montagne.", "answer": true },
+            { "text": "Quand il y a du soleil, le ciel est gris.", "answer": false },
+            { "text": "On peut voir des animaux manger dans une prairie.", "answer": true },
+            { "text": "Quand on habite sur la côte, on est loin de la mer.", "answer": false }
+          ]
+        },
+        {
+          "left": {
+            "a": "Il fait 40 degrés !",
+            "b": "La mer est très loin !",
+            "c": "Il ne fait pas très humide.",
+            "d": "L’eau est très bonne !",
+            "e": "Le ciel est gris…",
+            "f": "Nous avons quatre saisons."
+          },
+          "right": {
+            "r1": "C’est la canicule.",
+            "r2": "C’est la marée basse.",
+            "r3": "C’est un temps sec.",
+            "r4": "À la plage, c’est agréable.",
+            "r5": "Le temps est gris.",
+            "r6": "C’est un climat différent."
+          },
+          "answer": { "a": "r1", "b": "r2", "c": "r3", "d": "r4", "e": "r5", "f": "r6" }
+        }
+      ]
+    },
+    {
+      "id": "grammar_3",
+      "type": "grammar",
+      "title": "La place de l’adjectif",
+      "page": "19",
+      "subsections": [
+        { "title": "ដាក់មុខ nom", "text": "petit, grand, gros, jeune, vieux, beau, joli, bon, mauvais, nouveau" },
+        { "title": "ដាក់ក្រោយ nom", "text": "un séjour merveilleux, des touristes japonais, un poster coloré, un souvenir inoubliable" },
+        { "title": "adjectif ពីរ៖ មួយមុខ មួយក្រោយ", "text": "un bon plat hongrois, de jolis villages corses" }
+      ],
+      "fonctionnement": {
+        "rule": "ជាទូទៅ adjectif ដាក់ក្រោយ nom។ ប៉ុន្តែ adjectif ខ្លីៗ ដែលប្រើញឹកញាប់ (petit, grand, gros, jeune, vieux, beau, joli, bon, mauvais, nouveau) ដាក់មុខ nom។ បើមាន adjectif ពីរ៖ មួយដាក់មុខ មួយដាក់ក្រោយ។",
+        "examples": [
+          "On a mangé un bon plat hongrois.",
+          "Regarde ce beau ciel bleu.",
+          "Nous avons visité de jolis villages corses.",
+          "C’est une grande fête traditionnelle."
+        ]
+      },
+      "transcript": [
+        { "speaker": "merveilleux → après le nom", "text": "On a passé un séjour merveilleux." },
+        { "speaker": "mauvais → avant le nom", "text": "C’est un mauvais souvenir d’école." },
+        { "speaker": "étrangers → après le nom", "text": "Il y a beaucoup de touristes étrangers dans cette ville." },
+        { "speaker": "locales → après le nom", "text": "J’aime goûter des spécialités locales." },
+        { "speaker": "bon → avant le nom", "text": "Tu connais un bon restaurant par ici ?" },
+        { "speaker": "coloré → après le nom", "text": "C’est un poster très coloré." },
+        { "speaker": "jolie → avant le nom", "text": "Nous avons une jolie vue." }
+      ],
+      "exercises": [
+        {
+          "choices": ["avant le nom", "après le nom"],
+          "items": [
+            { "text": "On a passé un séjour merveilleux. (merveilleux)", "answer": "après le nom" },
+            { "text": "C’est un mauvais souvenir d’école. (mauvais)", "answer": "avant le nom" },
+            { "text": "Il y a beaucoup de touristes étrangers dans cette ville. (étrangers)", "answer": "après le nom" },
+            { "text": "J’aime goûter des spécialités locales. (locales)", "answer": "après le nom" },
+            { "text": "Tu connais un bon restaurant par ici ? (bon)", "answer": "avant le nom" },
+            { "text": "C’est un poster très coloré. (coloré)", "answer": "après le nom" },
+            { "text": "Nous avons une jolie vue. (jolie)", "answer": "avant le nom" }
+          ]
+        },
+        {
+          "items": [
+            { "text": "touristes / des / japonais", "answer": "des touristes japonais" },
+            { "text": "souvenir / inoubliable / un", "answer": "un souvenir inoubliable" },
+            { "text": "une / fraîcheur / grande", "answer": "une grande fraîcheur" },
+            { "text": "vieux / un / port", "answer": "un vieux port" },
+            { "text": "des / spéciaux / moments", "answer": "des moments spéciaux" },
+            { "text": "gros / un / bateau", "answer": "un gros bateau" }
+          ]
+        },
+        {
+          "items": [
+            { "text": "On a mangé un plat. (hongrois / bon)", "answer": "On a mangé un bon plat hongrois." },
+            { "text": "Regarde ce ciel ! (beau / bleu)", "answer": "Regarde ce beau ciel bleu." },
+            { "text": "Nous avons visité des villages. (corses / jolis)", "answer": "Nous avons visité de jolis villages corses." },
+            { "text": "J’ai vu des bâtiments. (modernes / grands)", "answer": "J’ai vu de grands bâtiments modernes." },
+            { "text": "Il nous a offert un souvenir. (petit / original)", "answer": "Il nous a offert un petit souvenir original." },
+            { "text": "C’est une fête. (traditionnelle / grande)", "answer": "C’est une grande fête traditionnelle." },
+            { "text": "Je préfère acheter des produits. (locaux / bons)", "answer": "Je préfère acheter de bons produits locaux." }
+          ]
+        },
+        {
+          "items": [
+            { "text": "Tu as acheté des cadeaux ? (petit) → Oui, j’ai acheté…", "answer": "Oui, j’ai acheté de petits cadeaux." },
+            { "text": "Quelle cuisine tu préfères ? (italien) → Je préfère…", "answer": "Je préfère la cuisine italienne." },
+            { "text": "Tu as des chaussures de randonnée ? (bon) → Oui, j’ai…", "answer": "Oui, j’ai de bonnes chaussures de randonnée." },
+            { "text": "Vous allez louer un chalet ? (grand) → Oui, nous allons louer…", "answer": "Oui, nous allons louer un grand chalet." },
+            { "text": "Tu connais cette île ? (magique) → Oui, je connais…", "answer": "Oui, je connais cette île magique." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phonetique",
+      "type": "phonetics",
+      "title": "Les liaisons obligatoires",
+      "page": "20",
+      "subsections": [
+        { "title": "liaison [n] [z] [t]", "text": "un ami, des amis, un petit ami" },
+        { "title": "អានតាមសំឡេង (Interprétation)", "text": "J’ai beaucoup de souvenirs de mon enfance. Quand j’avais six ans, tous les dimanches, j’allais au cinéma avec ma grand-mère. J’attendais ce moment avec impatience. À 10 heures, je me préparais et ma grand-mère venait me chercher à 11 heures. Nous allions d’abord dans un petit restaurant. Puis, nous allions dans une salle de cinéma à côté de chez elle. Nous passions un bon après-midi !" }
+      ],
+      "transcript": [
+        { "speaker": "សំណួរ", "text": "Vous partiez en vacances quand vous étiez petit ?" },
+        { "speaker": "ចម្លើយ", "text": "Oui, en été, dans un petit hôtel en Italie." },
+        { "speaker": "សំណួរ", "text": "Vous avez déménagé cet été ?" },
+        { "speaker": "ចម្លើយ", "text": "Oui, avec ma famille, nous habitons dans un grand appartement maintenant !" },
+        { "speaker": "សំណួរ", "text": "Vous avez fait quelles activités ce week-end ?" },
+        { "speaker": "ចម្លើយ", "text": "Avec mes enfants, nous avons réalisé un petit album photos de notre dernier voyage." },
+        { "speaker": "សំណួរ", "text": "Cet automne, vous venez chez Louise, mon amie ?" },
+        { "speaker": "ចម្លើយ", "text": "Oui, nous sommes tout excités de venir chez elle." },
+        { "speaker": "សំណួរ", "text": "Mélina et Nino, sont-ils partis avec des amis en Espagne ?" },
+        { "speaker": "ចម្លើយ", "text": "Non, ils sont partis sans ami." }
+      ],
+      "exercises": [
+        {
+          "choices": ["[n]", "[z]", "[t]"],
+          "items": [
+            { "text": "សំឡេង liaison ក្នុង « un ami »", "answer": "[n]" },
+            { "text": "សំឡេង liaison ក្នុង « des amis »", "answer": "[z]" },
+            { "text": "សំឡេង liaison ក្នុង « un petit ami »", "answer": "[t]" },
+            { "text": "សំឡេង liaison ក្នុង « nous avons »", "answer": "[z]" },
+            { "text": "សំឡេង liaison ក្នុង « en été »", "answer": "[n]" },
+            { "text": "សំឡេង liaison ក្នុង « un grand appartement »", "answer": "[t]" },
+            { "text": "សំឡេង liaison ក្នុង « sans ami »", "answer": "[z]" },
+            { "text": "សំឡេង liaison ក្នុង « tout excités »", "answer": "[t]" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecture",
+      "type": "document",
+      "title": "La Commode aux tiroirs de couleurs",
+      "page": "21",
+      "subsections": [
+        {
+          "title": "ខ្លឹមសារសង្ខេប (reformulé)",
+          "text": "La narratrice adore parler français, mais elle a peu d’occasions de le pratiquer. Parfois, elle fait les courses aux halles : elle commande une grenadine avec un parfait accent français et les commerçants ne remarquent pas sa différence. C’est un vrai bol d’air. Elle a aussi un ami, André, un garçon français de son âge qui habite en face de l’immeuble. Il coud très bien, ce qui est rare pour un homme à l’époque, et il passe du temps chez elle avec les femmes de la famille. Elle aime discuter de l’Espagne en français avec lui."
+        }
+      ],
+      "exercises": [
+        {
+          "items": [
+            { "text": "L’écrivaine raconte un souvenir d’école.", "answer": false },
+            { "text": "Elle aimait faire les courses et parler français aux commerçants.", "answer": true }
+          ]
+        },
+        { "question": "Quand elle parlait français, elle…", "options": { "a": "avait un accent espagnol", "b": "n’avait pas d’accent espagnol" }, "answer": "b" },
+        { "question": "André était…", "options": { "a": "français", "b": "espagnol" }, "answer": "a" },
+        { "question": "André habitait…", "options": { "a": "dans la même rue", "b": "dans un autre quartier" }, "answer": "a" },
+        { "question": "André savait très bien…", "options": { "a": "cuisiner", "b": "coudre" }, "answer": "b" },
+        { "question": "De quoi parlaient l’écrivaine et André ?", "options": { "a": "de l’Espagne", "b": "de la mode", "c": "de la cuisine" }, "answer": "a" },
+        { "question": "« Ces moments étaient un bol d’air. » c’est…", "options": { "a": "Ces moments sortaient de la vie ordinaire et c’était désagréable.", "b": "Ces moments sortaient de la vie ordinaire et c’était agréable." }, "answer": "b" },
+        { "question": "« Il regardait les femmes à l’œuvre. » c’est…", "options": { "a": "Il regardait les femmes travailler.", "b": "Il regardait les femmes écrire." }, "answer": "a" },
+        { "question": "« Ma place prenait une autre tournure. » c’est…", "options": { "a": "Ma place changeait.", "b": "Ma place restait la même." }, "answer": "a" }
+      ]
+    },
+    {
+      "id": "bilan_grammaire",
+      "type": "grammar",
+      "title": "Bilan linguistique — Grammaire",
+      "page": "22",
+      "exercises": [
+        { "question": "À cette époque, nous ___ (habiter) près d’un lac.", "options": { "a": "habitions", "b": "habitons", "c": "habitaient", "d": "habiterons" }, "answer": "a" },
+        { "question": "On ___ (se déplacer) beaucoup à vélo.", "options": { "a": "se déplaçait", "b": "se déplaçais", "c": "se déplacera", "d": "se déplacent" }, "answer": "a" },
+        { "question": "Nos enfants ___ (aller) à l’école près de la maison.", "options": { "a": "allaient", "b": "allait", "c": "allions", "d": "iront" }, "answer": "a" },
+        { "question": "Tu ___ (faire) une randonnée tous les week-ends.", "options": { "a": "faisais", "b": "faisait", "c": "fais", "d": "feras" }, "answer": "a" },
+        { "question": "Je ___ (voyager) souvent.", "options": { "a": "voyageais", "b": "voyagais", "c": "voyageait", "d": "voyagerai" }, "answer": "a" },
+        { "question": "Elle ___ (commencer) à comprendre le français.", "options": { "a": "commençait", "b": "commencait", "c": "commençais", "d": "commencera" }, "answer": "a" },
+        { "question": "Nous ___ (écrire) des poèmes ensemble.", "options": { "a": "écrivions", "b": "écrivons", "c": "écrivaient", "d": "écrirons" }, "answer": "a" },
+        {
+          "items": [
+            { "text": "ជំនួសដោយ y ឬ en៖ Je n’étais pas heureuse dans cette école.", "answer": "Je n’y étais pas heureuse." },
+            { "text": "ជំនួសដោយ y ឬ en៖ Nous sommes partis de Lyon à 13 heures.", "answer": "Nous en sommes partis à 13 heures." },
+            { "text": "ជំនួសដោយ y ឬ en៖ À quelle heure tu vas à la plage ?", "answer": "À quelle heure tu y vas ?" },
+            { "text": "ជំនួសដោយ y ឬ en៖ Elle est descendue rapidement de l’avion.", "answer": "Elle en est descendue rapidement." },
+            { "text": "ជំនួសដោយ y ឬ en៖ Tu ne passes pas beaucoup de temps dans l’eau.", "answer": "Tu n’y passes pas beaucoup de temps." },
+            { "text": "ជំនួសដោយ y ឬ en៖ Vous vous promenez souvent sur le port ?", "answer": "Vous vous y promenez souvent ?" },
+            { "text": "ជំនួសដោយ y ឬ en៖ Quand est-ce que tu repars de la ville ?", "answer": "Quand est-ce que tu en repars ?" }
+          ]
+        },
+        {
+          "items": [
+            { "text": "Nous avons créé une affiche. (nouveau)", "answer": "Nous avons créé une nouvelle affiche." },
+            { "text": "J’ai acheté des espadrilles au Maroc. (confortable)", "answer": "J’ai acheté des espadrilles confortables au Maroc." },
+            { "text": "Ce plat a un goût. (fort)", "answer": "Ce plat a un goût fort." },
+            { "text": "C’est une odeur. (insupportable)", "answer": "C’est une odeur insupportable." },
+            { "text": "Tu as rencontré beaucoup d’étudiants. (étranger)", "answer": "Tu as rencontré beaucoup d’étudiants étrangers." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bilan_vocabulaire",
+      "type": "vocabulary",
+      "title": "Bilan linguistique — Vocabulaire",
+      "page": "23",
+      "exercises": [
+        {
+          "left": {
+            "a": "C’est un mauvais souvenir,",
+            "b": "Je n’aime pas cette odeur,",
+            "c": "Le matin, on allait à l’école avec ma sœur,",
+            "d": "Je regarde mes photos d’enfance,",
+            "e": "Par ma fenêtre, je vois les montagnes,"
+          },
+          "right": {
+            "r1": "je veux oublier ce moment.",
+            "r2": "ça sent mauvais.",
+            "r3": "je lui tenais souvent la main.",
+            "r4": "je replonge dans mon enfance.",
+            "r5": "c’est une jolie vue."
+          },
+          "answer": { "a": "r1", "b": "r2", "c": "r3", "d": "r4", "e": "r5" }
+        },
+        {
+          "choices": ["goûter", "bruit", "jeunesse", "sent", "joyeux"],
+          "items": [
+            { "text": "J’ai fait un gâteau, tu veux ___ ?", "answer": "goûter" },
+            { "text": "Le chant des oiseaux est un ___ agréable.", "answer": "bruit" },
+            { "text": "À cette époque, j’avais 25 ans, j’ai beaucoup de souvenirs de ___ .", "answer": "jeunesse" },
+            { "text": "J’adore son parfum, il ___ très bon.", "answer": "sent" },
+            { "text": "On a beaucoup ri ensemble, on a beaucoup de souvenirs ___ .", "answer": "joyeux" }
+          ]
+        },
+        { "question": "Il n’y a pas de soleil, le ciel est ___.", "options": { "a": "gris", "b": "bleu" }, "answer": "a" },
+        { "question": "On annonce encore de la pluie pour ce week-end, le temps est ___.", "options": { "a": "humide", "b": "sec" }, "answer": "a" },
+        { "question": "Pendant notre randonnée, on s’est baigné dans ___ de montagne.", "options": { "a": "un lac", "b": "un champ" }, "answer": "a" },
+        { "question": "Il y a des ___ de sable sur cette plage.", "options": { "a": "dunes", "b": "prairies" }, "answer": "a" },
+        { "question": "Il a fait plus de 40 degrés, c’était ___.", "options": { "a": "la canicule", "b": "l’orage" }, "answer": "a" }
+      ]
+    },
+    {
+      "id": "DELF_A2",
+      "type": "document",
+      "title": "DELF A2",
+      "page": "24–25",
+      "subsections": [
+        {
+          "title": "Lettre de l’association (résumé)",
+          "text": "L’association « Les amoureux de la Bretagne » fête ses 10 ans le 7 juin dans la salle des Fêtes. Au programme : un atelier crêpes pour les enfants, un goûter à partir de 16 heures, une exposition de photos sur les belles plages de la région et un quiz à 18 heures. Le gagnant reçoit deux entrées gratuites pour le Grand-Aquarium de Saint-Malo. L’association cherche des personnes pour aider à laver la vaisselle et nettoyer la salle. Pour participer, il faut s’inscrire par courriel et indiquer le nombre de participants."
+        }
+      ],
+      "transcript": [
+        { "speaker": "Document 1", "text": "Ce dimanche à la médiathèque, venez à l’exposition Souvenirs d’enfance. Vous découvrirez les photographies et les souvenirs d’enfance de trois auteurs de BD. Rencontre avec les auteurs à partir de 16 heures. Inscription obligatoire sur le site de la médiathèque." },
+        { "speaker": "Document 2", "text": "Bienvenue dans notre émission ! Aujourd’hui, partagez avec nos auditeurs les meilleurs et les pires souvenirs de vos vacances en famille. Appelez-nous pour tout nous raconter. Consultez notre page internet pour plus d’information." },
+        { "speaker": "Document 3", "text": "Concours de photographie culinaire organisé par la mairie de Rouen. Ouvert à tous, à partir de 12 ans. Participez en ligne jusqu’au 17 juin. Le gagnant recevra un an d’abonnement au magazine Saveurs Nature. Bonne chance à tous !" }
+      ],
+      "exercises": [
+        { "question": "Oral · Doc. 1 — Ce week-end, la médiathèque propose…", "options": { "a": "de lire des BD", "b": "de voir des artistes", "c": "d’écrire ses souvenirs" }, "answer": "b" },
+        { "question": "Oral · Doc. 1 — Pour participer, il faut…", "options": { "a": "s’inscrire sur le site", "b": "téléphoner à la médiathèque", "c": "envoyer un courriel" }, "answer": "a" },
+        { "question": "Oral · Doc. 2 — Le thème de l’émission est…", "options": { "a": "la santé", "b": "le travail", "c": "les congés" }, "answer": "c" },
+        { "question": "Oral · Doc. 2 — Pour témoigner, vous devez…", "options": { "a": "téléphoner", "b": "écrire un mail", "c": "envoyer un sms" }, "answer": "a" },
+        { "question": "Oral · Doc. 3 — Vous allez prendre des photos de…", "options": { "a": "nature", "b": "maison", "c": "nourriture" }, "answer": "c" },
+        { "question": "Oral · Doc. 3 — Vous pouvez gagner…", "options": { "a": "un voyage", "b": "un livre", "c": "un abonnement à un magazine" }, "answer": "c" },
+        { "question": "Écrit — Vous êtes invité pour fêter…", "options": { "a": "un mariage", "b": "une naissance", "c": "un anniversaire" }, "answer": "c" },
+        { "question": "Écrit — Quelle activité est proposée aux enfants ?", "options": { "a": "un cours de natation", "b": "un atelier crêpes", "c": "une visite de l’aquarium" }, "answer": "b" },
+        { "question": "Écrit — L’exposition a pour thème…", "options": { "a": "les animaux de la région", "b": "les paysages de la région", "c": "les plats typiques" }, "answer": "b" },
+        { "question": "Écrit — Que recevra le gagnant du quiz ?", "options": { "a": "deux entrées gratuites pour un aquarium", "b": "un repas au restaurant", "c": "un week-end en Bretagne" }, "answer": "a" },
+        { "question": "Écrit — L’association a besoin d’aide pour…", "options": { "a": "la cuisine", "b": "la décoration", "c": "le rangement et le nettoyage" }, "answer": "c" },
+        { "question": "Écrit — Pour vous inscrire, vous devez…", "options": { "a": "aller sur place", "b": "téléphoner à Aude", "c": "envoyer un message" }, "answer": "c" }
+      ]
+    },
+    {
+      "id": "jeux",
+      "type": "document",
+      "title": "Jeux : Qui suis-je ?",
+      "page": "26",
+      "exercises": [
+        {
+          "choices": ["une mouette", "une île", "le soleil", "la côte", "le sable"],
+          "items": [
+            { "text": "Je suis blanche, j’aime la mer et les poissons.", "answer": "une mouette" },
+            { "text": "Je vois la mer de tous les côtés.", "answer": "une île" },
+            { "text": "Je me lève le matin et je me couche le soir.", "answer": "le soleil" },
+            { "text": "Je suis la frontière entre la mer et la terre.", "answer": "la côte" },
+            { "text": "Les enfants m’utilisent pour faire un château sur la plage.", "answer": "le sable" }
+          ]
+        }
+      ]
+    }
+  ]
+}
